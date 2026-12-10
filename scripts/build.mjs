@@ -90,7 +90,8 @@ const companionFiles = {
   dance: /^(?:index\.html|Logo\.png|spookydance\.mp4|assets\/[\w.-]+\.(?:js|css|png|svg|webp|woff2|mp4))$/,
   story: /^index\.html$/,
   showcase: /^index\.html$/,
-  'showcase-v2': /^(?:index\.html|audio\.wav|dalines_showcase_15s\.mp4)$/
+  'showcase-v2': /^(?:index\.html|audio\.wav|dalines_showcase_15s\.mp4)$/,
+  recap: /^(?:index\.html|story-card-chibi\.png|chibi-hush-sova\.jpg)$/
 };
 async function copyCompanion(directory, pattern, relative = '') {
   for (const entry of await fs.readdir(path.join(root, directory, relative), { withFileTypes: true })) {
@@ -114,7 +115,7 @@ async function cleanFiles(directory = output, prefix = '') {
     const filename = prefix + entry.name;
     if (entry.isSymbolicLink()) throw new Error(`Unexpected link in dist: ${filename}`);
     if (entry.isDirectory()) {
-      if (!['assets', 'icons', 'dance', 'dance/assets', 'story', 'showcase', 'showcase-v2', 'sens-lab'].includes(filename)) throw new Error(`Unexpected directory in dist: ${filename}`);
+      if (!['assets', 'icons', 'dance', 'dance/assets', 'story', 'showcase', 'showcase-v2', 'sens-lab', 'recap'].includes(filename)) throw new Error(`Unexpected directory in dist: ${filename}`);
       await cleanFiles(path.join(directory, entry.name), filename + '/');
     } else if (!generatedFiles.has(filename)) {
       await fs.unlink(path.join(directory, entry.name));
