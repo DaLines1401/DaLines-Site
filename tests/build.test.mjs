@@ -28,11 +28,11 @@ const localResource = value => value && !/^(?:[a-z][a-z\d+.-]*:|\/\/|#)/i.test(v
 
 
 test('deployment contains only public assets and excludes source, tooling and private files', () => {
-  const allowedRoot = new Set(['index.html', 'manifest.json', 'robots.txt', 'sitemap.xml', '_headers', 'Logo.png', 'banner-480.png', 'qr-donate.png', 'party.html', 'tts.html', 'spookydance.mp4']);
+  const allowedRoot = new Set(['index.html', '404.html', 'sw.js', 'manifest.json', 'robots.txt', 'sitemap.xml', '_headers', 'Logo.png', 'banner-480.png', 'qr-donate.png', 'party.html', 'tts.html', 'spookydance.mp4']);
   for (const filename of files) {
     assert.ok(allowedRoot.has(filename)
       || /^google[a-zA-Z0-9]+\.html$/.test(filename)
-      || /^assets\/[a-z]+\.[a-f0-9]{12}\.(?:js|css|webp)$/.test(filename)
+      || /^assets\/[a-z0-9-]+\.[a-f0-9]{12}\.(?:js|css|webp)$/.test(filename)
       || /^icons\/icon-(?:32|180|192|512|maskable-512)\.png$/.test(filename)
       || /^story\/(?:[^/]+\/)*[^/]+\.html$/.test(filename)
       || filename === 'sens-lab/index.html'
@@ -132,6 +132,31 @@ test('manifest icons have valid dimensions and cache rules match versioned asset
   assert.match(headers, /\/assets\/\*\s+Cache-Control: public, max-age=31536000, immutable/);
   assert.match(headers, /\/index\.html\s+Cache-Control: public, max-age=0, must-revalidate/);
   assert.match(headers, /X-Content-Type-Options: nosniff/);
+});
+
+test('modernized shell ships 404, valid Service Worker, hero poster preload, SRI, and updated sitemap', async () => {
+  const notFound = await readFile(path.join(output, '404.html'), 'utf8');
+  assert.match(notFound, /<h1>404<\/h1>/);
+  const swJs = await readFile(path.join(output, 'sw.js'), 'utf8');
+  assert.doesNotThrow(() => new vm.Script(swJs), 'Generated Service Worker must parse');
+  assert.match(swJs, /dalines-hub-[a-f0-9]{12}/);
+
+  const heroPoster = files.find(name => name.startsWith('assets/heroposter.') && name.endsWith('.webp'));
+  assert.ok(heroPoster, 'Missing fingerprinted hero poster');
+  const video = document.getElementById('hero-dance-video');
+  assert.equal(video.getAttribute('poster'), heroPoster);
+  const preload = document.querySelector(`link[rel="preload"][as="image"][href="${heroPoster}"]`);
+  assert.ok(preload, 'Hero poster must be preloaded');
+  assert.equal(preload.getAttribute('fetchpriority'), 'high');
+
+  assert.doesNotMatch(html, /db\.onlinewebfonts\.com/);
+  const faLink = [...document.querySelectorAll('link[rel="stylesheet"]')].find(el => (el.getAttribute('href') || '').includes('font-awesome'));
+  assert.ok(faLink, 'Expected Font Awesome link');
+  assert.match(faLink.getAttribute('integrity') || '', /^sha384-/);
+  assert.equal(faLink.getAttribute('crossorigin'), 'anonymous');
+
+  const sitemap = await readFile(path.join(output, 'sitemap.xml'), 'utf8');
+  assert.match(sitemap, /\/recap\//);
 });
 
 test('all existing public subpages and their local media survive packaging', async () => {

@@ -10,6 +10,18 @@
 /index.html
   Cache-Control: public, max-age=0, must-revalidate
 
+/404.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/sw.js
+  Cache-Control: public, max-age=0, must-revalidate
+
+/sens-lab/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+/recap/*
+  Cache-Control: public, max-age=0, must-revalidate
+
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
 

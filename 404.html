@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="robots" content="noindex, follow" />
+  <meta name="theme-color" content="#06080c" />
+  <title>404 — ไม่พบหน้านี้ | DaLines Studio Hub</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-32.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    @view-transition {
+      navigation: auto;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      @view-transition {
+        navigation: none;
+      }
+    }
+    :root {
+      color-scheme: dark;
+      --bg: #06080c;
+      --surface: #0b0f17;
+      --line: rgba(255, 255, 255, 0.1);
+      --accent: #10b981;
+      --accent-soft: rgba(16, 185, 129, 0.14);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(16, 185, 129, 0.45) #06080c;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      font-family: 'Kanit', system-ui, sans-serif;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(16, 185, 129, 0.16), transparent 42%),
+        radial-gradient(circle at 82% 85%, rgba(6, 182, 212, 0.14), transparent 45%),
+        var(--bg);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 24px 20px;
+    }
+    header, main, footer {
+      width: 100%;
+      max-width: 960px;
+      margin-inline: auto;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-family: 'Space Grotesk', 'Kanit', sans-serif;
+      font-weight: 700;
+      font-size: 20px;
+    }
+    .brand-dot {
+      color: var(--accent);
+    }
+    .status-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #6ee7b7;
+    }
+    main {
+      padding-block: 48px;
+    }
+    .code-badge {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      color: #6ee7b7;
+      margin-bottom: 10px;
+      letter-spacing: 0.08em;
+    }
+    h1 {
+      font-family: 'Space Grotesk', 'Kanit', sans-serif;
+      font-size: clamp(56px, 12vw, 108px);
+      line-height: 0.95;
+      letter-spacing: -0.04em;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+    .subtitle {
+      font-size: clamp(18px, 2.6vw, 24px);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .desc {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.7;
+      max-width: 60ch;
+      margin-bottom: 28px;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+    .btn-primary, .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 14px;
+      text-decoration: none;
+      transition: background-color 0.16s ease, border-color 0.16s ease;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #06080c;
+    }
+    .btn-primary:hover {
+      background: #34d399;
+    }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--line);
+    }
+    .btn-secondary:hover {
+      border-color: rgba(16, 185, 129, 0.5);
+    }
+    .routes-title {
+      font-size: 13px;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 12px;
+    }
+    .routes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+    }
+    .route-card {
+      display: block;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: rgba(11, 15, 23, 0.88);
+      border: 1px solid var(--line);
+      text-decoration: none;
+      color: var(--text);
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+    }
+    .route-card:hover {
+      border-color: rgba(16, 185, 129, 0.55);
+      background: rgba(16, 22, 34, 0.95);
+    }
+    .route-card strong {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 3px;
+    }
+    .route-card span {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    footer {
+      border-top: 1px solid var(--line);
+      padding-top: 18px;
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/">DaLines<span class="brand-dot">✳︎</span></a>
+    <span class="status-pill">HTTP 404 · ROUTE NOT FOUND</span>
+  </header>
+
+  <main>
+    <span class="code-badge">// SIGNAL LOST</span>
+    <h1>404</h1>
+    <p class="subtitle">ไม่พบหน้าเว็บที่คุณกำลังค้นหา · Page Not Found</p>
+    <p class="desc">
+      ลิงก์นี้อาจถูกย้ายหรือสะกดไม่ถูกต้อง คุณสามารถกลับไปยังหน้าหลักของ DaLines Hub หรือเลือกเข้าใช้งานหน้าพิเศษด้านล่างได้ทันที
+    </p>
+
+    <div class="cta-row">
+      <a class="btn-primary" href="/">กลับสู่หน้าหลัก (DaLines Hub)</a>
+      <a class="btn-secondary" href="/sens-lab/">DaLines Sens Lab</a>
+      <a class="btn-secondary" href="/recap/">VALORANT 6-Year Recap</a>
+    </div>
+
+    <p class="routes-title">All Studio Routes</p>
+    <nav class="routes-grid" aria-label="Studio Routes">
+      <a class="route-card" href="/">
+        <strong>Main Hub</strong>
+        <span>สตรีมสด, สเปก PC, Crosshair &amp; Soundboard</span>
+      </a>
+      <a class="route-card" href="/sens-lab/">
+        <strong>Sens Lab Portable</strong>
+        <span>โปรแกรมฝึกเล็ง 3D และหา Sens Windows</span>
+      </a>
+      <a class="route-card" href="/recap/">
+        <strong>6-Year Data Recap</strong>
+        <span>สถิติ Riot Games 2020–2026 &amp; Chibi Card</span>
+      </a>
+      <a class="route-card" href="/dance/">
+        <strong>Spooky Dance Hero</strong>
+        <span>Interactive Dance Experience</span>
+      </a>
+      <a class="route-card" href="/story/">
+        <strong>Story 3D</strong>
+        <span>WebGL Scrollytelling Battlestation</span>
+      </a>
+      <a class="route-card" href="/party.html">
+        <strong>Party Lounge</strong>
+        <span>Chibi Gacha &amp; Wheel of Fate</span>
+      </a>
+      <a class="route-card" href="/tts.html">
+        <strong>TTS Station</strong>
+        <span>Discord &amp; Twitch Voice Control Hub</span>
+      </a>
+      <a class="route-card" href="/showcase-v2/">
+        <strong>Showcase V2</strong>
+        <span>15s 60fps Brutalist Motion + Synth</span>
+      </a>
+    </nav>
+  </main>
+
+  <footer>
+    <span>DaLines Studio · Official Hub</span>
+    <span>twitch.tv/dalines</span>
+  </footer>
+</body>
+</html>

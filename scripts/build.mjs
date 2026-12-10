@@ -32,14 +32,18 @@ await fs.unlink(path.join(output, 'tailwind.css'));
 
 let html = await fs.readFile(path.join(root, 'index.html'), 'utf8');
 html = html.replace('assets/site.css', cssPath);
+const jsPaths = {};
 for (const name of ['app', 'effects', 'hero']) {
   const js = await fs.readFile(path.join(root, `assets/${name}.js`), 'utf8');
   // Classic scripts keep their global handlers for the existing HTML controls.
   const result = await transform(js, { loader: 'js', minifyWhitespace: true, minifySyntax: true, minifyIdentifiers: false, target: 'es2020', legalComments: 'none' });
-  html = html.replace(`assets/${name}.js`, await asset(`${name}.js`, result.code));
+  const jsPath = await asset(`${name}.js`, result.code);
+  jsPaths[name] = jsPath;
+  html = html.replace(`assets/${name}.js`, jsPath);
 }
 
 const imageSizes = {};
+const imagePaths = {};
 for (const [source, target, options] of [
   ['banner-480.png', 'banner.webp', { quality: 82, effort: 5 }],
   ['Logo.png', 'avatar.webp', { quality: 85, effort: 5 }],
@@ -48,9 +52,15 @@ for (const [source, target, options] of [
   const original = await fs.readFile(path.join(root, source));
   const bytes = await sharp(original).webp(options).toBuffer();
   const assetPath = await asset(target, bytes);
+  imagePaths[target] = assetPath;
   html = html.replaceAll(`src="${source}"`, `src="${assetPath}"`);
   imageSizes[source] = { original: original.length, optimized: bytes.length };
 }
+
+const heroPosterBytes = await fs.readFile(path.join(root, 'assets/heroposter.webp'));
+const heroPosterPath = await asset('heroposter.webp', heroPosterBytes);
+html = html.replaceAll('assets/heroposter.webp', heroPosterPath);
+imageSizes['heroposter.webp'] = { original: heroPosterBytes.length, optimized: heroPosterBytes.length };
 
 // Publish the download page without shipping the desktop app source or ZIP.
 function escapeHtml(text) {
@@ -78,9 +88,101 @@ for (const size of [32, 180, 192, 512]) {
 await sharp(logo).resize(300, 300).extend({ top: 106, bottom: 106, left: 106, right: 106, background: '#06080c' }).png().toFile(generated('icons/icon-maskable-512.png'));
 
 // Publish an explicit allowlist; source, tests, scripts and Git files stay private.
-for (const filename of ['Logo.png', 'banner-480.png', 'qr-donate.png', 'manifest.json', 'robots.txt', 'sitemap.xml', '_headers', 'party.html', 'tts.html', 'spookydance.mp4']) {
+for (const filename of ['404.html', 'Logo.png', 'banner-480.png', 'qr-donate.png', 'manifest.json', 'robots.txt', 'sitemap.xml', '_headers', 'party.html', 'tts.html', 'spookydance.mp4']) {
   await fs.copyFile(path.join(root, filename), generated(filename));
 }
+
+const swFingerprint = createHash('sha256')
+  .update([cssPath, jsPaths.app, jsPaths.effects, jsPaths.hero, heroPosterPath].join(':'))
+  .digest('hex')
+  .slice(0, 12);
+const precacheUrls = [
+  '/',
+  '/404.html',
+  '/manifest.json',
+  '/icons/icon-192.png',
+  '/icons/icon-512.png',
+  `/${cssPath}`,
+  `/${jsPaths.app}`,
+  `/${jsPaths.effects}`,
+  `/${jsPaths.hero}`,
+  `/${heroPosterPath}`,
+  `/${imagePaths['banner.webp']}`,
+  `/${imagePaths['avatar.webp']}`
+];
+const swSource = `const CACHE_NAME = 'dalines-hub-${swFingerprint}';
+const PRECACHE_URLS = ${JSON.stringify(precacheUrls)};
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches.open(CACHE_NAME)
+      .then((cache) => cache.addAll(PRECACHE_URLS))
+      .then(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys()
+      .then((keys) => Promise.all(keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key))))
+      .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('fetch', (event) => {
+  const { request } = event;
+  if (request.method !== 'GET') return;
+  const url = new URL(request.url);
+  if (url.origin !== self.location.origin) return;
+
+  if (request.mode === 'navigate') {
+    event.respondWith(
+      fetch(request)
+        .then((response) => {
+          if (response.ok) {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+          }
+          return response;
+        })
+        .catch(async () => (await caches.match(request)) || (await caches.match('/')) || (await caches.match('/404.html')))
+    );
+    return;
+  }
+
+  if (url.pathname.startsWith('/assets/') || url.pathname.startsWith('/icons/')) {
+    event.respondWith(
+      caches.match(request).then((cached) => {
+        if (cached) return cached;
+        return fetch(request).then((response) => {
+          if (response.ok) {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+          }
+          return response;
+        });
+      })
+    );
+    return;
+  }
+
+  if (url.pathname.startsWith('/api/')) {
+    event.respondWith(
+      caches.open(CACHE_NAME).then(async (cache) => {
+        const cached = await cache.match(request);
+        const networkFetch = fetch(request)
+          .then((response) => {
+            if (response.ok) cache.put(request, response.clone());
+            return response;
+          })
+          .catch(() => cached);
+        return cached || networkFetch;
+      })
+    );
+  }
+});
+`;
+await fs.writeFile(generated('sw.js'), swSource);
 for (const filename of await fs.readdir(root)) {
   if (/^google[a-zA-Z0-9]+\.html$/.test(filename)) await fs.copyFile(path.join(root, filename), generated(filename));
 }

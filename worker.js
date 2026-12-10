@@ -48,12 +48,9 @@ async function syncFromKyroskoh() {
     return;
   }
   try {
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 4000);
     const res = await fetch('https://api.kyroskoh.xyz/valorant/v1/mmr/ap/DaLines/TTV?show=all&display=0', {
-      signal: controller.signal
+      signal: AbortSignal.timeout(4000)
     });
-    clearTimeout(timeout);
     if (res.ok) {
       const text = (await res.text()).trim();
       const match = text.match(/^([A-Za-z0-9 ]+?)\s*-\s*(\d+)\s*RR/i);
@@ -87,13 +84,11 @@ async function syncTwitchFromDecapi() {
     return;
   }
   try {
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 4000);
+    const signal = AbortSignal.timeout(4000);
     const [uptimeRes, gameRes] = await Promise.all([
-      fetch('https://decapi.me/twitch/uptime/dalines', { signal: controller.signal }),
-      fetch('https://decapi.me/twitch/game/dalines', { signal: controller.signal })
+      fetch('https://decapi.me/twitch/uptime/dalines', { signal }),
+      fetch('https://decapi.me/twitch/game/dalines', { signal })
     ]);
-    clearTimeout(timeout);
     if (uptimeRes.ok) {
       const uptimeText = (await uptimeRes.text()).trim();
       const gameText = gameRes && gameRes.ok ? (await gameRes.text()).trim() : liveTwitchCache.game;
@@ -145,11 +140,8 @@ export default {
         // 🔍 Arbitrary player search lookup
         if (searchName && searchTag) {
           try {
-            const controller = new AbortController();
-            const timeout = setTimeout(() => controller.abort(), 6000);
             const upstream = `https://api.kyroskoh.xyz/valorant/v1/mmr/${searchRegion}/${encodeURIComponent(searchName)}/${encodeURIComponent(searchTag)}?show=all&display=0`;
-            const res = await fetch(upstream, { signal: controller.signal });
-            clearTimeout(timeout);
+            const res = await fetch(upstream, { signal: AbortSignal.timeout(6000) });
 
             if (res.ok) {
               const text = (await res.text()).trim();
@@ -312,9 +304,6 @@ export default {
       const targetPath = url.pathname.replace(/^\/api\/tts/, '/api') + url.search;
       const targetUrl = `${gcpOrigin}${targetPath}`;
       try {
-        const controller = new AbortController();
-        const timeout = setTimeout(() => controller.abort(), 7000);
-
         const forwardHeaders = new Headers();
         if (request.headers.get('Content-Type')) {
           forwardHeaders.set('Content-Type', request.headers.get('Content-Type'));
@@ -328,9 +317,8 @@ export default {
           method: request.method,
           headers: forwardHeaders,
           body,
-          signal: controller.signal
+          signal: AbortSignal.timeout(7000)
         });
-        clearTimeout(timeout);
 
         const data = await res.text();
         return new Response(data, {

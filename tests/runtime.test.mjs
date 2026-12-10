@@ -58,7 +58,7 @@ async function createSite(options = {}) {
     return media.get(query);
   }
   const sandbox = {
-    document, console, URL, URLSearchParams, AbortController, Promise, Intl,
+    document, console, URL, URLSearchParams, AbortController, AbortSignal, Promise, Intl,
     Event: domWindow.Event, CustomEvent: domWindow.CustomEvent,
     HTMLElement: domWindow.HTMLElement, Element: domWindow.Element,
     location: { hostname: 'localhost', href: 'http://localhost:8787/', origin: 'http://localhost:8787', protocol: 'http:', hash: options.hash || '' },
@@ -329,8 +329,10 @@ test('master volume controls mute, persist, restore and update their labels', as
   assert.equal(site.evaluate('isSoundEnabled'), true);
   site.context.toggleVolumeDropdown();
   assert.equal(site.document.getElementById('volume-dropdown-panel').classList.contains('hidden'), false);
+  assert.equal(site.document.getElementById('btn-volume-dropdown').getAttribute('aria-expanded'), 'true');
   site.context.closeVolumeDropdown();
   assert.equal(site.document.getElementById('volume-dropdown-panel').classList.contains('hidden'), true);
+  assert.equal(site.document.getElementById('btn-volume-dropdown').getAttribute('aria-expanded'), 'false');
   const restored = await createSite({ storage: { dalines_sound: 'true', dalines_master_volume: '0.35' } });
   assert.equal(restored.document.getElementById('volume-badge-text').textContent, '35%');
 });
@@ -475,4 +477,7 @@ test('studio command palette opens, filters actions, runs tab switches, and clos
   site.context.runCommandPaletteAction('tab:gear');
   assertSelected(site, 'gear');
   assert.equal(modal.classList.contains('hidden'), true);
+  const paletteIds = new Set(site.context.getCommandPaletteItems().map(item => item.id));
+  assert.ok(paletteIds.has('page:/sens-lab/'));
+  assert.ok(paletteIds.has('page:/recap/'));
 });

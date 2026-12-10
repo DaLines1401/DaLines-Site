@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="expect" href="#recap-hero" blocking="render">
 <title>DaLines#TTV — Riot Games 6-Year Data Recap (2020–2026)</title>
 <meta name="description" content="สรุปสถิติชีวิตจริง VALORANT & Riot Games 6 ปีของ DaLines#TTV (4,744.4 ชม., 10,156 แมตช์, 95x Cheating Reports) พร้อมการ์ดสตอรี่ Chibi Hush × Sova">
 <meta property="og:title" content="DaLines#TTV — VALORANT 6-Year Data Recap (2020–2026)">
@@ -13,6 +15,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Kanit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
 <style>
+  @view-transition { navigation: auto; }
+  @media (prefers-reduced-motion: reduce) {
+    @view-transition { navigation: none; }
+  }
   :root {
     --bg: #080c15;
     --panel: rgba(15, 21, 35, 0.86);
@@ -25,6 +31,8 @@
     --cyan: #38bdf8;
     --green: #4ade80;
     --amber: #fbbf24;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(244, 122, 199, 0.45) #080c15;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -109,6 +117,13 @@
   }
   .tab-panel { display: none; }
   .tab-panel.active { display: block; }
+  #tab-overview > .card,
+  #tab-matches,
+  #tab-skins,
+  #tab-reports {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto 420px;
+  }
 
   .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 20px; }
   .kpi {
@@ -178,8 +193,8 @@
     <a class="dl-btn" href="story-card-chibi.png" download="DaLines-TTV_Story_Card_Chibi.png">⬇️ ดาวน์โหลดการ์ดสตอรี่ (Chibi Hush × Sova)</a>
   </div>
 
-  <div class="hero">
-    <img class="hero-bg" src="chibi-hush-sova.jpg" alt="Chibi Hush and Sova">
+  <div class="hero" id="recap-hero">
+    <img class="hero-bg" src="chibi-hush-sova.jpg" alt="Chibi Hush and Sova" fetchpriority="high" decoding="async">
     <div class="hero-grad"></div>
     <div class="hero-content">
       <div>
@@ -229,7 +244,7 @@
     <div class="card">
       <div class="card-h"><h2>📱 การ์ดสตอรี่ 9:16 (Chibi Hush × Sova)</h2><small>1080 × 1920 px พร้อมโพสต์ IG / FB / TikTok</small></div>
       <div class="story-showcase">
-        <img class="story-preview" src="story-card-chibi.png" alt="DaLines#TTV Story Card Chibi Hush and Sova">
+        <img class="story-preview" src="story-card-chibi.png" alt="DaLines#TTV Story Card Chibi Hush and Sova" loading="lazy" decoding="async">
         <div style="max-width:440px;">
           <h3 style="font-size:20px;margin-bottom:8px;">DaLines#TTV — 6-Year Archive</h3>
           <p style="color:var(--muted);font-size:14px;margin-bottom:16px;">

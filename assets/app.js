@@ -25,6 +25,11 @@ function getLikedClips() {
 function prefersQuietEffects() {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches || Boolean(navigator.connection?.saveData);
 }
+function createTimeoutSignal(ms) {
+  return typeof AbortSignal !== 'undefined' && typeof AbortSignal.timeout === 'function'
+    ? AbortSignal.timeout(ms)
+    : undefined;
+}
 async function copyTextToClipboard(text, successMessage) {
   let copied = false;
   try {
@@ -518,11 +523,13 @@ async function copyTextToClipboard(text, successMessage) {
       if (e) e.stopPropagation();
       const panel = document.getElementById('volume-dropdown-panel');
       const chevron = document.getElementById('volume-dropdown-chevron');
+      const trigger = document.getElementById('btn-volume-dropdown');
       if (!panel) return;
       const isClosed = panel.classList.contains('hidden');
       if (isClosed) {
         panel.classList.remove('hidden');
         if (chevron) chevron.style.transform = 'rotate(180deg)';
+        if (trigger) trigger.setAttribute('aria-expanded', 'true');
         updateVolumeUI();
       } else {
         closeVolumeDropdown();
@@ -532,8 +539,10 @@ async function copyTextToClipboard(text, successMessage) {
     function closeVolumeDropdown() {
       const panel = document.getElementById('volume-dropdown-panel');
       const chevron = document.getElementById('volume-dropdown-chevron');
+      const trigger = document.getElementById('btn-volume-dropdown');
       if (panel) panel.classList.add('hidden');
       if (chevron) chevron.style.transform = 'rotate(0deg)';
+      if (trigger) trigger.setAttribute('aria-expanded', 'false');
     }
 
     function onVolumeSliderInput(val) {
@@ -3367,13 +3376,9 @@ Crosshair: 0;p;0;c;1;s;1;P;c;7;t;6;o;1;d;1;z;6;a;0;f;0;m;1;0l;3;0o;7;0a;0;0f;0;1
 
       for (const endpoint of apiEndpoints) {
         try {
-          const controller = new AbortController();
-          const timeoutId = setTimeout(() => controller.abort(), 3500);
-
           const res = await fetch(endpoint, {
-            signal: controller.signal
+            signal: createTimeoutSignal(3500)
           });
-          clearTimeout(timeoutId);
 
           if (res.ok) {
             const json = await res.json();
@@ -3632,10 +3637,7 @@ Crosshair: 0;p;0;c;1;s;1;P;c;7;t;6;o;1;d;1;z;6;a;0;f;0;m;1;0l;3;0o;7;0a;0;0f;0;1
 
         for (const ep of searchEndpoints) {
           try {
-            const controller = new AbortController();
-            const timeout = setTimeout(() => controller.abort(), 6500);
-            const res = await fetch(ep, { signal: controller.signal });
-            clearTimeout(timeout);
+            const res = await fetch(ep, { signal: createTimeoutSignal(6500) });
 
             if (res.ok) {
               const contentType = res.headers.get('content-type') || '';
@@ -3988,7 +3990,7 @@ Crosshair: 0;p;0;c;1;s;1;P;c;7;t;6;o;1;d;1;z;6;a;0;f;0;m;1;0l;3;0o;7;0a;0;0f;0;1
       if (!grid) return;
 
       if (!list || list.length === 0) {
-        grid.innerHTML = '';
+        grid.replaceChildren();
         if (emptyEl) emptyEl.classList.remove('hidden');
         if (badge) badge.innerText = 'ไม่พบคำสั่ง';
         return;
@@ -4582,6 +4584,22 @@ Crosshair: 0;p;0;c;1;s;1;P;c;7;t;6;o;1;d;1;z;6;a;0;f;0;m;1;0l;3;0o;7;0a;0;0f;0;1
           keywords: 'theme purple violet twitch สี ม่วง'
         },
         {
+          id: 'page:/sens-lab/',
+          category: isEn ? 'Companion Pages' : 'หน้าพิเศษในเครือ',
+          title: isEn ? 'Open Sens Lab Portable (Aim & Sens Finder)' : 'เปิดหน้า: DaLines Sens Lab (ฝึกเล็ง 3D & หา Sens)',
+          subtitle: '/sens-lab/',
+          icon: 'fa-solid fa-crosshairs',
+          keywords: 'page sens lab portable aim trainer windows ฝึกเล็ง หาเซน'
+        },
+        {
+          id: 'page:/recap/',
+          category: isEn ? 'Companion Pages' : 'หน้าพิเศษในเครือ',
+          title: isEn ? 'Open VALORANT 6-Year Data Recap' : 'เปิดหน้า: VALORANT 6-Year Data Recap (2020–2026)',
+          subtitle: '/recap/',
+          icon: 'fa-solid fa-chart-line',
+          keywords: 'page recap valorant 6 year riot games stats chibi สถิติ'
+        },
+        {
           id: 'page:dance/',
           category: isEn ? 'Companion Pages' : 'หน้าพิเศษในเครือ',
           title: isEn ? 'Open Dance Hero' : 'เปิดหน้า: Dance Hero',
@@ -4596,6 +4614,22 @@ Crosshair: 0;p;0;c;1;s;1;P;c;7;t;6;o;1;d;1;z;6;a;0;f;0;m;1;0l;3;0o;7;0a;0;0f;0;1
           subtitle: '/story/',
           icon: 'fa-solid fa-arrow-up-right-from-square',
           keywords: 'page story สตอรี่ ประวัติ'
+        },
+        {
+          id: 'page:showcase/',
+          category: isEn ? 'Companion Pages' : 'หน้าพิเศษในเครือ',
+          title: isEn ? 'Open Showcase V1 (WebGL Motion)' : 'เปิดหน้า: Showcase V1 (WebGL 12s)',
+          subtitle: '/showcase/',
+          icon: 'fa-solid fa-cubes',
+          keywords: 'page showcase webgl motion'
+        },
+        {
+          id: 'page:showcase-v2/',
+          category: isEn ? 'Companion Pages' : 'หน้าพิเศษในเครือ',
+          title: isEn ? 'Open Showcase V2 (15s 60fps + Synth)' : 'เปิดหน้า: Showcase V2 (15s 60fps + Synth)',
+          subtitle: '/showcase-v2/',
+          icon: 'fa-solid fa-film',
+          keywords: 'page showcase v2 synth motion'
         },
         {
           id: 'page:party.html',
@@ -4741,4 +4775,10 @@ Crosshair: 0;p;0;c;1;s;1;P;c;7;t;6;o;1;d;1;z;6;a;0;f;0;m;1;0l;3;0o;7;0a;0;0f;0;1
           copyTextToClipboard(cmd.name, `${cmd.name}: ${cmd.response}`);
         }
       }
+    }
+
+    if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js').catch(() => {});
+      }, { once: true });
     }

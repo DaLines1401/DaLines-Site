@@ -11,7 +11,7 @@ function createWorker(upstream = async () => new Response('Diamond 2 - 42 RR')) 
   const timers = new Map();
   let sequence = 0;
   const context = vm.createContext({
-    URL, Request, Response, Headers, AbortController, console,
+    URL, Request, Response, Headers, AbortController, AbortSignal, console,
     setTimeout(callback, delay) { const id = ++sequence; timers.set(id, { callback, delay }); return id; },
     clearTimeout(id) { timers.delete(id); },
     fetch: async (url, init) => { requests.push({ url, init }); return upstream(url, init); }

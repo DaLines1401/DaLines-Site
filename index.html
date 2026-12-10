@@ -4,6 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <!-- Website Favicon & App Icons -->
   <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png" />
@@ -112,18 +113,23 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
-  <link rel="preconnect" href="https://db.onlinewebfonts.com" crossorigin />
+  <link rel="preload" as="image" href="assets/heroposter.webp" type="image/webp" fetchpriority="high" />
+  <link rel="expect" href="#hero-sticky-viewport" blocking="render" />
 
-  <!-- CDN Resources -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <!-- Fonts & Icons (Non-blocking Font Awesome with SRI) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    integrity="sha384-t1nt8BQoYMLFN5p42tRAtuAAFQaCQODekUVeKKZrEnEyp4H2R0RHFz0KWpmj7i8g"
+    crossorigin="anonymous" referrerpolicy="no-referrer" media="print" onload="this.media='all'" />
+  <noscript>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      integrity="sha384-t1nt8BQoYMLFN5p42tRAtuAAFQaCQODekUVeKKZrEnEyp4H2R0RHFz0KWpmj7i8g"
+      crossorigin="anonymous" referrerpolicy="no-referrer" />
+  </noscript>
   <link
-    href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Kanit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
     rel="stylesheet" />
 
   <link rel="stylesheet" href="assets/site.css" />
-  <!-- Helvetica Now Display Fonts for Spooky Dance Hero -->
-  <link rel="stylesheet" href="https://db.onlinewebfonts.com/c/5ac3fe7c6abd2f62067f266d89671492?family=HelveticaNowDisplay-Medium" type="text/css" />
-  <link rel="stylesheet" href="https://db.onlinewebfonts.com/c/1aa3377e489837a26d019bba501e779d?family=HelveticaNowDisplayW01-Rg" type="text/css" />
 
 </head>
 
@@ -154,7 +160,7 @@
     <div id="hero-sticky-viewport" class="sticky top-0 w-full h-screen overflow-hidden flex flex-col justify-between select-none" style="background-color: #06080c;">
 
       <!-- Full-Screen Interactive Dance Video -->
-      <video id="hero-dance-video" src="spookydance.mp4" muted playsinline preload="metadata" loop
+      <video id="hero-dance-video" src="spookydance.mp4" poster="assets/heroposter.webp" width="1280" height="720" muted playsinline preload="metadata" loop
         class="absolute inset-0 w-full h-full object-cover object-[72%_center] z-0 pointer-events-none transition-opacity duration-700 opacity-90"></video>
       <!-- Directional Vignette Overlays for Razor-Sharp Typography Contrast -->
       <div class="absolute inset-0 z-0 pointer-events-none bg-gradient-to-t from-[#06080c] via-[#06080c]/25 to-[#06080c]/75"></div>
@@ -179,18 +185,18 @@
         </div>
 
         <!-- Single-Line Desktop Nav Links -->
-        <nav class="hidden md:flex items-center text-[15px] lg:text-[16px] text-neutral-300 gap-1.5 font-medium" aria-label="Hero Primary Navigation">
+        <nav class="hidden md:flex items-center text-[15px] lg:text-[16px] text-neutral-300 gap-1.5 font-medium" aria-label="Hero Primary">
           <a href="#hub-main" class="hover:text-emerald-400 transition-colors" data-i18n="hero_nav_hub">Hub</a>
+          <span class="text-neutral-600">,</span>
+          <a href="/sens-lab/" class="hover:text-emerald-400 transition-colors">Sens Lab</a>
+          <span class="text-neutral-600">,</span>
+          <a href="/recap/" class="hover:text-pink-400 transition-colors">6Y Recap</a>
           <span class="text-neutral-600">,</span>
           <a href="https://www.twitch.tv/dalines" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-400 transition-colors">Twitch</a>
           <span class="text-neutral-600">,</span>
           <a href="https://www.youtube.com/@DaLinesTTV" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-400 transition-colors">YouTube</a>
           <span class="text-neutral-600">,</span>
-          <a href="https://www.tiktok.com/@dalinestuang" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-400 transition-colors">TikTok</a>
-          <span class="text-neutral-600">,</span>
           <a href="#gear" onclick="document.getElementById('hub-main')?.scrollIntoView({behavior:'smooth'});" class="hover:text-emerald-400 transition-colors" data-i18n="hero_nav_setup">Setup &amp; Gear</a>
-          <span class="text-neutral-600">,</span>
-          <a href="https://discord.gg/3m9x688YCG" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-400 transition-colors">Discord</a>
           <span class="text-neutral-600">,</span>
           <a href="story/" class="hover:text-emerald-400 transition-colors" data-i18n="hero_nav_story">Story</a>
         </nav>
@@ -261,7 +267,7 @@
                   💎
                 </div>
                 <div>
-                  <h4 class="text-xl font-bold text-white tracking-tight font-gaming">Diamond 1 <span class="text-sm font-medium text-purple-300">(31 RR)</span></h4>
+                  <p class="text-xl font-bold text-white tracking-tight font-gaming">Diamond 1 <span class="text-sm font-medium text-purple-300">(31 RR)</span></p>
                   <p class="text-[13px] text-neutral-400" data-i18n="hero_bento_rank_peak">Peak: Immortal 1 (34 RR)</p>
                 </div>
               </div>
@@ -278,7 +284,7 @@
                 <i aria-hidden="true" class="fa-solid fa-microchip text-emerald-400 text-sm"></i>
               </div>
               <div>
-                <h4 class="text-xl font-bold text-white tracking-tight font-gaming mb-1">Ryzen 5 5600</h4>
+                <p class="text-xl font-bold text-white tracking-tight font-gaming mb-1">Ryzen 5 5600</p>
                 <p class="text-[14px] text-emerald-300 font-medium mb-1">GALAX RTX 5060 Ti • 16GB RAM</p>
                 <p class="text-[13px] text-neutral-400">ATK Ghost (800 DPI) • Loga Custom</p>
               </div>
@@ -319,9 +325,9 @@
 
         <!-- ================= STAGE 3: ACTIONS & HUB CTA ================= -->
         <div id="hero-stage-3" class="absolute inset-0 w-full flex flex-col items-center justify-center opacity-0 pointer-events-none scale-95 px-4 text-center">
-          <h3 class="text-3xl sm:text-5xl font-bold text-white mb-3 font-gaming tracking-tight" data-i18n="hero_stage3_title">
+          <p class="text-3xl sm:text-5xl font-bold text-white mb-3 font-gaming tracking-tight" data-i18n="hero_stage3_title">
             เข้าร่วมคอมมูนิตี้ &amp; ติดต่องาน
-          </h3>
+          </p>
           <p class="text-[15px] sm:text-base text-neutral-300 mb-7 max-w-lg leading-relaxed" data-i18n="hero_stage3_desc">
             คลิกติดตามช่องทางสตรีมสด หรือคัดลอกอีเมลเพื่อติดต่อธุรกิจได้ทันที
           </p>
@@ -452,6 +458,7 @@
             </button>
 
             <button id="btn-volume-dropdown" onclick="toggleVolumeDropdown(event)" aria-label="Adjust Master Volume"
+              aria-expanded="false" aria-controls="volume-dropdown-panel"
               class="flex items-center gap-1.5 pl-1 pr-2.5 py-1 rounded-full text-xs font-mono text-slate-300 hover:text-white hover:bg-white/[0.06] transition-colors cursor-pointer select-none"
               title="คลิกเพื่อปรับระดับเสียง 0 - 100%">
               <span id="volume-badge-text">80%</span>
@@ -658,9 +665,47 @@
 
         <!-- Companion Experiences Directory (Hairline Stacked List — Zero Nested Card Clutter) -->
         <div class="studio-panel rounded-3xl overflow-hidden divide-y divide-white/[0.08] flex-1 flex flex-col justify-between">
-          <!-- 1. STORY MODE -->
+          <!-- 1. SENS LAB -->
+          <a href="/sens-lab/"
+            class="flex-1 px-5 py-3.5 hover:bg-white/[0.03] transition-colors flex items-center justify-between gap-3 group">
+            <div class="flex items-center gap-3.5 min-w-0">
+              <div class="w-10 h-10 rounded-xl bg-lime-500/15 border border-lime-500/30 flex items-center justify-center text-lime-400 text-base shrink-0">
+                <i aria-hidden="true" class="fa-solid fa-crosshairs"></i>
+              </div>
+              <div class="min-w-0">
+                <div class="text-sm font-semibold text-white group-hover:text-lime-300 transition-colors truncate">
+                  Sens Lab Portable v0.2.3
+                </div>
+                <p class="text-xs text-slate-400 truncate mt-0.5">
+                  โปรแกรมฝึกเล็ง 3D และช่วยหา Sens สำหรับ Windows
+                </p>
+              </div>
+            </div>
+            <i aria-hidden="true" class="fa-solid fa-arrow-right text-xs text-slate-500 group-hover:text-lime-400 group-hover:translate-x-0.5 transition-all shrink-0"></i>
+          </a>
+
+          <!-- 2. 6-YEAR RECAP -->
+          <a href="/recap/"
+            class="flex-1 px-5 py-3.5 hover:bg-white/[0.03] transition-colors flex items-center justify-between gap-3 group">
+            <div class="flex items-center gap-3.5 min-w-0">
+              <div class="w-10 h-10 rounded-xl bg-pink-500/15 border border-pink-500/30 flex items-center justify-center text-pink-400 text-base shrink-0">
+                <i aria-hidden="true" class="fa-solid fa-chart-line"></i>
+              </div>
+              <div class="min-w-0">
+                <div class="text-sm font-semibold text-white group-hover:text-pink-300 transition-colors truncate">
+                  VALORANT 6-Year Data Recap
+                </div>
+                <p class="text-xs text-slate-400 truncate mt-0.5">
+                  4,744.4 ชม. • 10,156 แมตช์ • Chibi Story Card
+                </p>
+              </div>
+            </div>
+            <i aria-hidden="true" class="fa-solid fa-arrow-right text-xs text-slate-500 group-hover:text-pink-400 group-hover:translate-x-0.5 transition-all shrink-0"></i>
+          </a>
+
+          <!-- 3. STORY MODE -->
           <a href="story/"
-            class="flex-1 px-5 py-4 hover:bg-white/[0.03] transition-colors flex items-center justify-between gap-3 group">
+            class="flex-1 px-5 py-3.5 hover:bg-white/[0.03] transition-colors flex items-center justify-between gap-3 group">
             <div class="flex items-center gap-3.5 min-w-0">
               <div class="w-10 h-10 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-400 text-base shrink-0">
                 <i aria-hidden="true" class="fa-solid fa-cube"></i>
@@ -677,28 +722,9 @@
             <i aria-hidden="true" class="fa-solid fa-arrow-right text-xs text-slate-500 group-hover:text-cyan-400 group-hover:translate-x-0.5 transition-all shrink-0"></i>
           </a>
 
-          <!-- 2. SHOWCASE V1 -->
-          <a href="showcase/"
-            class="flex-1 px-5 py-4 hover:bg-white/[0.03] transition-colors flex items-center justify-between gap-3 group">
-            <div class="flex items-center gap-3.5 min-w-0">
-              <div class="w-10 h-10 rounded-xl bg-sky-500/15 border border-sky-500/30 flex items-center justify-center text-sky-400 text-base shrink-0">
-                <i aria-hidden="true" class="fa-solid fa-cubes"></i>
-              </div>
-              <div class="min-w-0">
-                <div class="text-sm font-semibold text-white group-hover:text-sky-300 transition-colors truncate">
-                  Showcase V1 — 12s WebGL Motion
-                </div>
-                <p class="text-xs text-slate-400 truncate mt-0.5">
-                  Three.js + GSAP 3D Brutalist Motion Graphic
-                </p>
-              </div>
-            </div>
-            <i aria-hidden="true" class="fa-solid fa-arrow-right text-xs text-slate-500 group-hover:text-sky-400 group-hover:translate-x-0.5 transition-all shrink-0"></i>
-          </a>
-
-          <!-- 3. SHOWCASE V2 -->
+          <!-- 4. SHOWCASE V2 -->
           <a href="showcase-v2/"
-            class="flex-1 px-5 py-4 hover:bg-white/[0.03] transition-colors flex items-center justify-between gap-3 group">
+            class="flex-1 px-5 py-3.5 hover:bg-white/[0.03] transition-colors flex items-center justify-between gap-3 group">
             <div class="flex items-center gap-3.5 min-w-0">
               <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 text-base shrink-0">
                 <i aria-hidden="true" class="fa-solid fa-film"></i>
@@ -708,7 +734,7 @@
                   Showcase V2 — 15s 60fps + Synth
                 </div>
                 <p class="text-xs text-slate-400 truncate mt-0.5">
-                  Brutalist Motion Graphic พร้อมดนตรีสังเคราะห์
+                  Brutalist Motion Graphic พร้อมดนตรีสังเคราะห์ (<span class="text-sky-300">V1</span>)
                 </p>
               </div>
             </div>
@@ -724,7 +750,7 @@
     <nav id="main-nav"
       class="sticky z-30 max-w-4xl mx-auto grid grid-cols-5 p-1.5 rounded-2xl bg-[#0b0f17]/95 border border-white/10 backdrop-blur-xl mb-7 sm:mb-8 gap-1.5 shadow-2xl"
       style="top: calc(var(--banner-height, 0px) + 10px);"
-      aria-label="Main Navigation">
+      aria-label="Hub Sections">
       <button type="button" data-tab="links"
         class="tab-btn theme-active-btn py-2.5 px-2 text-xs sm:text-sm rounded-xl transition-colors cursor-pointer flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2">
         <i aria-hidden="true" class="fa-solid fa-link text-xs"></i>
@@ -1159,7 +1185,8 @@
     </section>
 
     <!-- TAB 2: LIVE STREAM & TRAILER (DUAL PLAYER WITH CHAT) -->
-    <section id="tab-stream" class="tab-content space-y-6">
+    <section id="tab-stream" class="tab-content studio-deferred-section space-y-6">
+      <h2 class="sr-only">Live Stream, Weekly Schedule &amp; Clips</h2>
       <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
         <!-- Left 7 Columns: Live Broadcast Theater & Chat -->
         <div class="xl:col-span-7 space-y-4">
@@ -1225,7 +1252,7 @@
             </div>
           </div>
 
-          <iframe id="twitch-main-player" title="DaLines Twitch stream" src="about:blank" frameborder="0" allowfullscreen="true" scrolling="no">
+          <iframe id="twitch-main-player" title="DaLines Twitch stream" src="about:blank" allowfullscreen class="border-0">
           </iframe>
         </div>
 
@@ -1660,7 +1687,8 @@
     </section>
 
     <!-- TAB 3: PC SPECS -->
-    <section id="tab-pc" class="tab-content space-y-4">
+    <section id="tab-pc" class="tab-content studio-deferred-section space-y-4">
+      <h2 class="sr-only">PC Hardware Configuration</h2>
       <div class="text-xs text-slate-400 flex items-center justify-between px-1 mb-1">
         <span data-i18n="hw_conf">Hardware Configuration</span>
         <span class="font-medium" style="color: var(--primary-color);">DaLines Battle Station</span>
@@ -1771,7 +1799,8 @@
     </section>
 
     <!-- TAB 4: GAMING GEAR -->
-    <section id="tab-gear" class="tab-content space-y-5">
+    <section id="tab-gear" class="tab-content studio-deferred-section space-y-5">
+      <h2 class="sr-only">Gaming Gear, Pro Settings &amp; Valorant Tracker</h2>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         <!-- Mouse -->
         <div
@@ -2107,7 +2136,7 @@
               class="w-12 h-12 rounded-2xl bg-amber-500/20 border border-amber-500/50 flex items-center justify-center text-2xl mb-2 shadow-[0_0_15px_rgba(245,158,11,0.3)] animate-bounce">
               ⚡
             </div>
-            <h4 class="text-sm sm:text-base font-bold text-white mb-1">DaLines 10s Aim Challenge</h4>
+            <h3 class="text-sm sm:text-base font-bold text-white mb-1">DaLines 10s Aim Challenge</h3>
             <p class="text-[11px] text-slate-300 max-w-xs mb-3">ยิงหัวเป้าหมายที่สุ่มโผล่ให้ไวและแม่นที่สุดใน 10 วินาที
               เพื่อชิงตำแหน่ง Radiant!</p>
             <button type="button" onclick="startAimChallenge()"
@@ -2990,7 +3019,8 @@
     </section>
 
     <!-- TAB 5: CHAT RULES & PARTY BOT -->
-    <section id="tab-rules" class="tab-content space-y-5">
+    <section id="tab-rules" class="tab-content studio-deferred-section space-y-5">
+      <h2 class="sr-only">Chat Rules, Nightbot Commands &amp; OBS Soundboard</h2>
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <div class="lg:col-span-5 space-y-5">
       <!-- Party & In-game ID -->
@@ -3361,12 +3391,43 @@
 
     <!-- Footer -->
     </main>
-    <footer class="mt-8 text-center text-xs text-slate-500">
-      <p>© 2026 DaLines. All Rights Reserved.</p>
-      <p class="mt-1" data-i18n="footer_thanks">Just an FPS & Battle Royale lover from Thailand 🇹🇭</p>
+    <footer class="mt-12 pt-8 pb-4 border-t border-white/[0.08] text-xs text-slate-400">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 text-left mb-6">
+        <div>
+          <p class="font-gaming font-bold text-white text-sm mb-2">DaLines<span class="text-emerald-400">✳︎</span> Studio</p>
+          <p class="text-slate-400 leading-relaxed" data-i18n="footer_thanks">Just an FPS &amp; Battle Royale lover from Thailand 🇹🇭</p>
+        </div>
+        <div>
+          <p class="font-mono text-[11px] uppercase tracking-wider text-slate-500 mb-2">Experiences</p>
+          <nav aria-label="Studio Experiences" class="grid grid-cols-2 gap-x-4 gap-y-1.5">
+            <a href="/sens-lab/" class="hover:text-emerald-400 transition-colors">Sens Lab</a>
+            <a href="/recap/" class="hover:text-pink-400 transition-colors">6-Year Recap</a>
+            <a href="/dance/" class="hover:text-emerald-400 transition-colors">Dance Hero</a>
+            <a href="/story/" class="hover:text-cyan-400 transition-colors">Story 3D</a>
+            <a href="/showcase/" class="hover:text-sky-400 transition-colors">Showcase V1</a>
+            <a href="/showcase-v2/" class="hover:text-emerald-400 transition-colors">Showcase V2</a>
+            <a href="/party.html" class="hover:text-pink-300 transition-colors">Party Lounge</a>
+            <a href="/tts.html" class="hover:text-emerald-400 transition-colors">TTS Station</a>
+          </nav>
+        </div>
+        <div>
+          <p class="font-mono text-[11px] uppercase tracking-wider text-slate-500 mb-2">Live &amp; Contact</p>
+          <div class="flex flex-col gap-1.5">
+            <a href="https://www.twitch.tv/dalines" target="_blank" rel="noopener noreferrer" class="hover:text-purple-300 transition-colors">twitch.tv/dalines</a>
+            <a href="https://www.youtube.com/@DaLinesTTV" target="_blank" rel="noopener noreferrer" class="hover:text-red-400 transition-colors">youtube.com/@DaLinesTTV</a>
+            <a href="https://discord.gg/3m9x688YCG" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-300 transition-colors">Discord Community</a>
+            <a href="mailto:taung@windowslive.com" class="hover:text-emerald-400 transition-colors">taung@windowslive.com</a>
+          </div>
+        </div>
+      </div>
+      <div class="pt-4 border-t border-white/[0.06] flex flex-col sm:flex-row items-center justify-between gap-2 text-slate-500">
+        <p>© 2026 DaLines. All Rights Reserved.</p>
+        <p class="font-mono text-[11px]">Ryzen 5 5600 · RTX 5060 Ti · Bangkok (UTC+7)</p>
+      </div>
     </footer>
 
-  </div>
+    </div>
+  </div><!-- End of hub-main -->
 
   <!-- BACK TO TOP FLOATING BUTTON -->
   <button id="btn-back-to-top" onclick="scrollToTop()" aria-label="Back to Top"
@@ -3385,7 +3446,7 @@
             class="w-8 h-8 rounded-lg bg-cyan-500/20 border border-cyan-500/40 flex items-center justify-center text-cyan-400">
             <i aria-hidden="true" class="fa-solid fa-satellite-dish"></i>
           </div>
-          <span class="text-sm font-bold text-white">วิธีเชื่อมต่อเสียงสดกับ OBS TTS</span>
+          <h2 class="text-sm font-bold text-white">วิธีเชื่อมต่อเสียงสดกับ OBS TTS</h2>
         </div>
         <button type="button" aria-label="ปิดหน้าต่าง / Close dialog" onclick="closeTtsHelperModal()"
           class="w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white flex items-center justify-center cursor-pointer text-sm">
@@ -3459,7 +3520,7 @@
         🎉 สถิติใหม่ NEW HIGH SCORE!
       </div>
 
-      <h3 class="text-lg font-extrabold text-white tracking-wide">DaLines Aim Challenge</h3>
+      <h2 class="text-lg font-extrabold text-white tracking-wide">DaLines Aim Challenge</h2>
       <p id="aim-result-tier-title" class="text-sm font-bold text-cyan-300 mt-0.5">⚡ คมจัดปลัดบอก (Ascendant)</p>
       <p id="aim-result-tier-quote" class="text-[11px] text-slate-400 italic mt-1 px-2">"สะบัดหัวคมกริบ!
         คมกว่าสตรีมเมอร์ตัวจริงไปแล้วนะ"</p>
@@ -3511,8 +3572,8 @@
         <div class="flex items-center gap-2">
           <span class="text-lg">🎬</span>
           <div>
-            <h4 id="clip-modal-title"
-              class="text-xs sm:text-sm font-bold text-white truncate max-w-[240px] sm:max-w-md">ชื่อคลิปไฮไลท์</h4>
+            <h2 id="clip-modal-title"
+              class="text-xs sm:text-sm font-bold text-white truncate max-w-[240px] sm:max-w-md">ชื่อคลิปไฮไลท์</h2>
             <div id="clip-modal-badge" class="text-[10px] text-purple-400 font-mono">CLUTCH MOMENT</div>
           </div>
         </div>
@@ -3521,8 +3582,8 @@
       </div>
 
       <div class="video-responsive w-full rounded-xl overflow-hidden bg-black shadow-inner">
-        <iframe id="clip-modal-iframe" title="DaLines Twitch highlight clip" src="about:blank" frameborder="0" allowfullscreen="true"
-          class="w-full h-full"></iframe>
+        <iframe id="clip-modal-iframe" title="DaLines Twitch highlight clip" src="about:blank" allowfullscreen
+          class="w-full h-full border-0"></iframe>
       </div>
 
       <div class="flex items-center justify-between flex-wrap gap-2 pt-1 text-xs">
@@ -3612,8 +3673,6 @@
 
   <script defer src="assets/app.js"></script>
   <script defer src="assets/effects.js"></script>
-  </div><!-- End of hub-main -->
-
   <!-- 🕺 Hero Dance Controller (Lerp Scroll, 3D Tilt, Audio Viz) -->
   <script defer src="assets/hero.js"></script>
 
