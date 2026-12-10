@@ -193,7 +193,7 @@ const companionFiles = {
   story: /^index\.html$/,
   showcase: /^index\.html$/,
   'showcase-v2': /^(?:index\.html|audio\.wav|dalines_showcase_15s\.mp4)$/,
-  recap: /^(?:index\.html|story-card-chibi\.png|chibi-hush-sova\.jpg|chibi-agents\.js|recap-maker\.js)$/
+  recap: /^(?:index\.html|jxoexe\.html|story-card-chibi\.png|story-card-jxoexe\.png|chibi-hush-sova\.jpg|chibi-agents\.js|recap-maker\.js)$/
 };
 async function copyCompanion(directory, pattern, relative = '') {
   for (const entry of await fs.readdir(path.join(root, directory, relative), { withFileTypes: true })) {
