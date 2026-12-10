@@ -8,9 +8,9 @@
 let liveValorantCache = {
   riotId: "DaLines#TTV",
   region: "ap",
-  currentTier: "Diamond 1",
-  tierColor: "#a855f7",
-  currentRR: 31,
+  currentTier: "Platinum 1",
+  tierColor: "#06b6d4",
+  currentRR: 39,
   peakRank: "Immortal 1 34RR (Ep 7: Act III)",
   streak: "🔥 11W - 9L (55%)",
   stats: {

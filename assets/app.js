@@ -1636,8 +1636,8 @@ async function copyTextToClipboard(text, successMessage) {
       triggerHaptic(20);
       const text = `DaLines Pro Settings (Valorant):
 Mouse: ATK Ghost Ultimate
-DPI: 800
-In-Game Sens: 0.45
+DPI: 1600
+In-Game Sens: 0.225
 Scoped Sens: 1.00
 eDPI: 360
 Polling Rate: 1000Hz
@@ -2995,9 +2995,9 @@ Crosshair: 0;p;0;c;1;s;1;P;c;7;t;6;o;1;d;1;z;6;a;0;f;0;m;1;0l;3;0o;7;0a;0;0f;0;1
       }
     };
 
-    let currentSensDpi = 800;
+    let currentSensDpi = 1600;
     let currentBaseGame = 'valorant';
-    let currentBaseSens = 0.3;
+    let currentBaseSens = 0.225;
 
     function initSensCalculator() {
       updateSensCalculator();
@@ -3178,9 +3178,9 @@ Crosshair: 0;p;0;c;1;s;1;P;c;7;t;6;o;1;d;1;z;6;a;0;f;0;m;1;0l;3;0o;7;0a;0;0f;0;1
 
     function loadDaLinesSensPreset(gameKey) {
       playSound('sparkle');
-      currentSensDpi = 800;
+      currentSensDpi = (gameKey === 'valorant') ? 1600 : 800;
       const dpiInput = document.getElementById('sens-input-dpi');
-      if (dpiInput) dpiInput.value = 800;
+      if (dpiInput) dpiInput.value = currentSensDpi;
       updateQuickDpiButtons();
 
       currentBaseGame = gameKey;
@@ -3188,7 +3188,7 @@ Crosshair: 0;p;0;c;1;s;1;P;c;7;t;6;o;1;d;1;z;6;a;0;f;0;m;1;0l;3;0o;7;0a;0;0f;0;1
       if (gameSelect) gameSelect.value = gameKey;
 
       const config = SENS_GAMES[gameKey];
-      currentBaseSens = (gameKey === 'valorant') ? 0.45 : 1.8;
+      currentBaseSens = (gameKey === 'valorant') ? 0.225 : 1.8;
 
       const sensInput = document.getElementById('sens-input-value');
       if (sensInput) sensInput.value = currentBaseSens;
@@ -3201,7 +3201,7 @@ Crosshair: 0;p;0;c;1;s;1;P;c;7;t;6;o;1;d;1;z;6;a;0;f;0;m;1;0l;3;0o;7;0a;0;0f;0;1
       }
 
       updateSensCalculator();
-      showToast(`⚡ โหลดค่า DaLines ${config.name} (800 DPI • ${currentBaseSens}) เรียบร้อย!`);
+      showToast(`⚡ โหลดค่า DaLines ${config.name} (${currentSensDpi} DPI • ${currentBaseSens}) เรียบร้อย!`);
     }
 
     function copySingleGameSens(gameKey, rawSens, e) {
@@ -3236,9 +3236,9 @@ Crosshair: 0;p;0;c;1;s;1;P;c;7;t;6;o;1;d;1;z;6;a;0;f;0;m;1;0l;3;0o;7;0a;0;0f;0;1
     const DALINES_VALORANT_BASELINE = {
       riotId: "DaLines#TTV",
       region: "ap",
-      currentTier: "Diamond 1",
-      tierColor: "#a855f7",
-      currentRR: 31,
+      currentTier: "Platinum 1",
+      tierColor: "#06b6d4",
+      currentRR: 39,
       peakRank: "Immortal 1 34RR (Ep 7: Act III)",
       streak: "🔥 11W - 9L (55%)",
       stats: {
@@ -3700,7 +3700,7 @@ Crosshair: 0;p;0;c;1;s;1;P;c;7;t;6;o;1;d;1;z;6;a;0;f;0;m;1;0l;3;0o;7;0a;0;0f;0;1
       if (regionBadge) regionBadge.innerText = (playerData.region || 'AP').toUpperCase();
 
       const viewerTheme = applyValorantTierTheme(playerData.currentTier);
-      const dalinesTierRank = 6; // Diamond 1
+      const dalinesTierRank = 5; // Platinum 1
       if (compareBadge) {
         if (viewerTheme.rankValue > dalinesTierRank) {
           compareBadge.className = 'ml-1.5 px-2 py-0.5 rounded text-[9px] font-sans font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40';
@@ -3774,7 +3774,7 @@ Crosshair: 0;p;0;c;1;s;1;P;c;7;t;6;o;1;d;1;z;6;a;0;f;0;m;1;0l;3;0o;7;0a;0;0f;0;1
         name: "!rank",
         cat: "aim",
         desc: "แรงก์ Valorant ปัจจุบัน & สถิติ",
-        response: "แรงก์ปัจจุบัน: Diamond 1 31RR (Peak: Immortal 1 34RR Ep 7: Act III) • K/D 1.08 | 148 ADR | Sova Main 769 hrs | ดูสถิติสดและประวัติแมตช์ได้ที่หน้าเว็บ DaLines Hub ครับ! 🎯",
+        response: "แรงก์ปัจจุบัน: Platinum 1 39RR (Peak: Immortal 1 34RR Ep 7: Act III) • K/D 1.08 | 148 ADR | Sova Main 769 hrs | ดูสถิติสดและประวัติแมตช์ได้ที่หน้าเว็บ DaLines Hub ครับ! 🎯",
         tags: ["rank", "valorant", "แรงก์", "stats", "tracker"]
       },
       {
@@ -3789,14 +3789,14 @@ Crosshair: 0;p;0;c;1;s;1;P;c;7;t;6;o;1;d;1;z;6;a;0;f;0;m;1;0l;3;0o;7;0a;0;0f;0;1
         name: "!sens",
         cat: "aim",
         desc: "ความไวเมาส์ในเกม (In-game Sensitivity)",
-        response: "Valorant : in game sens : 0.45 (DPI 800) // Scoped : 1.00 | Apex : in game sens : 1.43 // ADS : 1.0",
+        response: "Valorant : in game sens : 0.225 (DPI 1600 / 360 eDPI) // Scoped : 1.00 | Apex : in game sens : 1.43 // ADS : 1.0",
         tags: ["sens", "ความไว", "เมาส์", "valorant", "apex"]
       },
       {
         name: "!dpi",
         cat: "aim",
         desc: "ค่า DPI ของเมาส์ & Polling Rate",
-        response: "DPI 800 ~ Polling rate 1000hz",
+        response: "DPI 1600 ~ Polling rate 1000hz",
         tags: ["dpi", "mouse", "เมาส์", "hz"]
       },
       {
@@ -4507,7 +4507,7 @@ Crosshair: 0;p;0;c;1;s;1;P;c;7;t;6;o;1;d;1;z;6;a;0;f;0;m;1;0l;3;0o;7;0a;0;0f;0;1
           id: 'copy:prosettings',
           category: isEn ? 'Quick Copy' : 'คัดลอกด่วน',
           title: isEn ? 'Copy Full Pro Settings Summary' : 'คัดลอกสรุปค่าตั้งค่า Valorant ครบทุกตัวเลข',
-          subtitle: 'DPI 800 • Sens 0.45 • eDPI 360 • 1000Hz',
+          subtitle: 'DPI 1600 • Sens 0.225 • eDPI 360 • 1000Hz',
           icon: 'fa-solid fa-sliders',
           keywords: 'copy pro settings dpi sens edpi ความไว'
         },

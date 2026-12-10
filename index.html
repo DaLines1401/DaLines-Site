@@ -267,7 +267,7 @@
                   💎
                 </div>
                 <div>
-                  <p class="text-xl font-bold text-white tracking-tight font-gaming">Diamond 1 <span class="text-sm font-medium text-purple-300">(31 RR)</span></p>
+                  <p class="text-xl font-bold text-white tracking-tight font-gaming">Platinum 1 <span class="text-sm font-medium text-cyan-300">(39 RR)</span></p>
                   <p class="text-[13px] text-neutral-400" data-i18n="hero_bento_rank_peak">Peak: Immortal 1 (34 RR)</p>
                 </div>
               </div>
@@ -286,7 +286,7 @@
               <div>
                 <p class="text-xl font-bold text-white tracking-tight font-gaming mb-1">Ryzen 5 5600</p>
                 <p class="text-[14px] text-emerald-300 font-medium mb-1">GALAX RTX 5060 Ti • 16GB RAM</p>
-                <p class="text-[13px] text-neutral-400">ATK Ghost (800 DPI) • Loga Custom</p>
+                <p class="text-[13px] text-neutral-400">ATK Ghost (1600 DPI) • Loga Custom</p>
               </div>
               <div class="pt-3 border-t border-white/[0.08]">
                 <a href="story/" class="inline-flex items-center gap-2 text-[13px] font-semibold text-emerald-400 hover:text-emerald-300 group-hover:translate-x-1 transition-transform">
@@ -648,13 +648,13 @@
         <div class="studio-panel rounded-3xl p-5 sm:p-6 grid grid-cols-3 divide-x divide-white/[0.08] text-center sm:text-left">
           <div class="pr-3">
             <div class="text-xs text-slate-400 mb-1">Valorant</div>
-            <div class="text-base sm:text-lg font-bold text-white font-gaming tabular-nums">Diamond 1</div>
-            <div class="text-xs text-purple-300 tabular-nums">Peak Immo 1</div>
+            <div class="text-base sm:text-lg font-bold text-white font-gaming tabular-nums">Platinum 1</div>
+            <div class="text-xs text-cyan-300 tabular-nums">39 RR · Peak Immo 1</div>
           </div>
           <div class="px-3">
             <div class="text-xs text-slate-400 mb-1">Sensitivity</div>
-            <div class="text-base sm:text-lg font-bold text-white font-gaming tabular-nums">240 eDPI</div>
-            <div class="text-xs text-cyan-300 tabular-nums">800 × 0.30</div>
+            <div class="text-base sm:text-lg font-bold text-white font-gaming tabular-nums">360 eDPI</div>
+            <div class="text-xs text-cyan-300 tabular-nums">1600 × 0.225</div>
           </div>
           <div class="pl-3">
             <div class="text-xs text-slate-400 mb-1">Broadcast</div>
@@ -1967,7 +1967,7 @@
             <span class="text-[10px] text-slate-400 font-sans flex items-center gap-1">
               <i aria-hidden="true" class="fa-solid fa-gauge-high text-cyan-400 text-[10px]"></i> DPI
             </span>
-            <div class="mt-1 font-bold text-cyan-300 text-base sm:text-lg">800</div>
+            <div class="mt-1 font-bold text-cyan-300 text-base sm:text-lg">1600</div>
             <span class="text-[9px] text-slate-500 font-sans mt-0.5">Primary DPI</span>
           </div>
 
@@ -1976,7 +1976,7 @@
             <span class="text-[10px] text-slate-400 font-sans flex items-center gap-1">
               <i aria-hidden="true" class="fa-solid fa-crosshairs text-red-400 text-[10px]"></i> IN-GAME SENS
             </span>
-            <div class="mt-1 font-bold text-red-400 text-base sm:text-lg">0.45</div>
+            <div class="mt-1 font-bold text-red-400 text-base sm:text-lg">0.225</div>
             <span class="text-[9px] text-emerald-400 font-sans mt-0.5">eDPI 360 (Medium)</span>
           </div>
 
@@ -2253,7 +2253,7 @@
             <button type="button" onclick="loadDaLinesSensPreset('valorant')"
               class="px-2.5 py-1.5 rounded-xl bg-red-600/20 hover:bg-red-600 text-red-300 hover:text-white border border-red-500/40 text-[10px] font-bold font-mono transition flex items-center gap-1.5 active:scale-95 cursor-pointer shadow">
               <i aria-hidden="true" class="fa-solid fa-crosshairs text-[9px]"></i>
-              <span>DaLines Valorant (800 • 0.45)</span>
+              <span>DaLines Valorant (1600 • 0.225)</span>
             </button>
             <button type="button" onclick="loadDaLinesSensPreset('apex')"
               class="px-2.5 py-1.5 rounded-xl bg-amber-600/20 hover:bg-amber-600 text-amber-300 hover:text-white border border-amber-500/40 text-[10px] font-bold font-mono transition flex items-center gap-1.5 active:scale-95 cursor-pointer shadow">
@@ -2272,11 +2272,11 @@
                 <i aria-hidden="true" class="fa-solid fa-computer-mouse text-indigo-400"></i>
                 <span data-i18n="sens_dpi_label">Mouse DPI:</span>
               </label>
-              <span id="dpi-display-val" class="text-indigo-400 font-mono font-bold">800 DPI</span>
+              <span id="dpi-display-val" class="text-indigo-400 font-mono font-bold">1600 DPI</span>
             </div>
 
             <div class="flex items-center gap-2">
-              <input type="number" id="sens-input-dpi" aria-label="Mouse DPI" value="800" min="100" max="16000" step="50"
+              <input type="number" id="sens-input-dpi" aria-label="Mouse DPI" value="1600" min="100" max="16000" step="50"
                 oninput="onDpiInputChange(this.value)"
                 class="w-full bg-slate-900 border border-slate-700 focus:border-indigo-500 rounded-lg px-3 py-1.5 text-xs text-white font-mono font-bold outline-none transition" />
             </div>
@@ -2286,11 +2286,11 @@
               <button type="button" onclick="setQuickDpi(400)"
                 class="quick-dpi-btn px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 transition cursor-pointer">400</button>
               <button type="button" onclick="setQuickDpi(800)"
-                class="quick-dpi-btn px-2 py-0.5 rounded bg-indigo-600 text-white font-bold transition cursor-pointer">800</button>
+                class="quick-dpi-btn px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 transition cursor-pointer">800</button>
               <button type="button" onclick="setQuickDpi(1200)"
                 class="quick-dpi-btn px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 transition cursor-pointer">1200</button>
               <button type="button" onclick="setQuickDpi(1600)"
-                class="quick-dpi-btn px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 transition cursor-pointer">1600</button>
+                class="quick-dpi-btn px-2 py-0.5 rounded bg-indigo-600 text-white font-bold transition cursor-pointer">1600</button>
               <button type="button" onclick="setQuickDpi(3200)"
                 class="quick-dpi-btn px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 transition cursor-pointer">3200</button>
             </div>
@@ -2303,7 +2303,7 @@
                 <i aria-hidden="true" class="fa-solid fa-gamepad text-cyan-400"></i>
                 <span data-i18n="sens_base_game_label">เกมต้นทาง &amp; ค่าความไว (Base Sens):</span>
               </label>
-              <span id="base-sens-display" class="text-cyan-400 font-mono font-bold">0.300</span>
+              <span id="base-sens-display" class="text-cyan-400 font-mono font-bold">0.225</span>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -2320,7 +2320,7 @@
               </select>
 
               <div class="relative">
-                <input type="number" id="sens-input-value" aria-label="ความไวเมาส์ / Mouse sensitivity" value="0.3" min="0.001" max="100" step="0.01"
+                <input type="number" id="sens-input-value" aria-label="ความไวเมาส์ / Mouse sensitivity" value="0.225" min="0.001" max="100" step="0.005"
                   oninput="onSensInputChange(this.value)"
                   class="w-full bg-slate-900 border border-slate-700 focus:border-cyan-500 rounded-lg px-3 py-1.5 text-xs text-white font-mono font-bold outline-none transition" />
               </div>
@@ -2328,7 +2328,7 @@
 
             <!-- Tactile Range Slider -->
             <div class="pt-1">
-              <input type="range" id="sens-slider" aria-label="ปรับความไวเมาส์ / Adjust mouse sensitivity" min="0.01" max="2.0" step="0.01" value="0.3"
+              <input type="range" id="sens-slider" aria-label="ปรับความไวเมาส์ / Adjust mouse sensitivity" min="0.01" max="2.0" step="0.005" value="0.225"
                 oninput="onSensSliderChange(this.value)"
                 class="w-full h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-400" />
             </div>
@@ -2350,7 +2350,7 @@
           <div class="p-2.5 rounded-xl bg-cyan-950/40 border border-cyan-500/30 flex flex-col justify-center">
             <span class="text-[10px] text-cyan-300 font-sans font-medium">PHYSICAL DISTANCE</span>
             <div class="flex items-baseline gap-1 mt-0.5">
-              <span id="metric-cm360" class="text-base sm:text-lg font-bold text-cyan-300">54.4</span>
+              <span id="metric-cm360" class="text-base sm:text-lg font-bold text-cyan-300">36.3</span>
               <span class="text-[10px] text-slate-400">cm / 360°</span>
             </div>
           </div>
@@ -2575,11 +2575,11 @@
                   </svg>
                 </div>
                 <div class="min-w-0">
-                  <div id="tracker-rank-title" class="text-base sm:text-lg font-black font-gaming tracking-wider text-purple-300">
-                    DIAMOND 1
+                  <div id="tracker-rank-title" class="text-base sm:text-lg font-black font-gaming tracking-wider text-cyan-300">
+                    PLATINUM 1
                   </div>
                   <div class="flex items-center gap-1.5 text-xs text-slate-300 font-mono mt-0.5">
-                    <span id="tracker-rr-current" class="font-bold text-white text-sm">31</span>
+                    <span id="tracker-rr-current" class="font-bold text-white text-sm">39</span>
                     <span class="text-slate-500">/ 100 RR</span>
                   </div>
                 </div>
@@ -2589,12 +2589,12 @@
               <div class="mt-2.5 space-y-1">
                 <div class="flex justify-between text-[10px] font-mono text-slate-400">
                   <span>Rating Progress</span>
-                  <span id="tracker-rr-percent" class="text-purple-300 font-bold">31%</span>
+                  <span id="tracker-rr-percent" class="text-cyan-300 font-bold">39%</span>
                 </div>
                 <div class="w-full h-2 rounded-full bg-slate-900 border border-slate-800 overflow-hidden">
                   <div id="tracker-rr-bar"
-                    class="h-full rounded-full bg-gradient-to-r from-purple-500 via-indigo-500 to-cyan-400 transition-all duration-700 shadow-[0_0_10px_rgba(168,85,247,0.7)]"
-                    style="width: 31%;"></div>
+                    class="h-full rounded-full bg-gradient-to-r from-cyan-500 via-sky-500 to-teal-400 transition-all duration-700 shadow-[0_0_10px_rgba(6,182,212,0.7)]"
+                    style="width: 39%;"></div>
                 </div>
               </div>
             </div>
