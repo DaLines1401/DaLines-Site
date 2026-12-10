@@ -177,31 +177,200 @@
   .b-info { background: rgba(56,189,248,0.16); color: #38bdf8; }
 
   .story-showcase {
-    display: flex; flex-wrap: wrap; align-items: center; gap: 24px; justify-content: center;
+    display: grid; grid-template-columns: minmax(260px, 340px) 1fr; gap: 24px; align-items: start;
   }
+  @media (max-width: 860px) { .story-showcase { grid-template-columns: 1fr; } }
   .story-preview {
-    width: 320px; max-width: 100%; border-radius: 20px;
+    width: 100%; max-width: 340px; aspect-ratio: 9 / 16; border-radius: 20px;
     border: 2px solid rgba(244,122,199,0.5);
     box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+    background: #0b0e1a; display: block; margin-inline: auto;
+  }
+
+  /* Maker Panel & Chibi Picker */
+  .topbar-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .maker-toggle-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: linear-gradient(135deg, #10b981, #06b6d4); color: #06080c;
+    border: none; padding: 9px 16px; border-radius: 10px; font-size: 14px; font-weight: 700;
+    cursor: pointer; font-family: inherit; box-shadow: 0 6px 20px rgba(16, 185, 129, 0.28);
+  }
+  .maker-toggle-btn:hover { filter: brightness(1.08); }
+  .reset-btn {
+    display: none; align-items: center; gap: 6px;
+    background: rgba(251, 191, 36, 0.16); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.4);
+    padding: 8px 14px; border-radius: 10px; font-size: 13px; font-weight: 600;
+    cursor: pointer; font-family: inherit;
+  }
+  .reset-btn.is-visible { display: inline-flex; }
+  .maker-panel {
+    display: none; background: var(--panel); border: 1.5px solid rgba(16, 185, 129, 0.4);
+    border-radius: 18px; padding: 20px 22px; margin-bottom: 20px; backdrop-filter: blur(10px);
+  }
+  .maker-panel.is-open { display: block; }
+  .maker-head { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 12px; margin-bottom: 14px; }
+  .privacy-pill {
+    display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600;
+    color: #4ade80; background: rgba(74, 222, 128, 0.12); border: 1px solid rgba(74, 222, 128, 0.32);
+    padding: 4px 10px; border-radius: 999px;
+  }
+  .riot-guide {
+    display: grid; grid-template-columns: 1.2fr 1fr; gap: 16px; margin-bottom: 16px;
+    background: rgba(8, 12, 21, 0.65); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px;
+  }
+  @media (max-width: 780px) { .riot-guide { grid-template-columns: 1fr; } }
+  .riot-guide ol { padding-left: 20px; font-size: 13px; color: #cbd5e1; line-height: 1.7; }
+  .riot-links { display: flex; flex-direction: column; gap: 8px; justify-content: center; }
+  .riot-link-btn {
+    display: inline-flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 10px 14px; border-radius: 10px; text-decoration: none; font-size: 13px; font-weight: 600;
+    background: rgba(255, 70, 85, 0.16); color: #fecdd3; border: 1px solid rgba(255, 70, 85, 0.45);
+  }
+  .riot-link-btn.secondary {
+    background: rgba(56, 189, 248, 0.14); color: #bae6fd; border-color: rgba(56, 189, 248, 0.4);
+  }
+  .riot-link-btn:hover { filter: brightness(1.12); }
+  .maker-mode-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .mode-btn {
+    background: var(--panel-2); color: var(--muted); border: 1px solid var(--border);
+    padding: 7px 14px; border-radius: 9px; cursor: pointer; font-size: 13px; font-weight: 600; font-family: inherit;
+  }
+  .mode-btn.active { background: #10b981; color: #06080c; border-color: transparent; }
+  .dropzone {
+    border: 2px dashed rgba(56, 189, 248, 0.45); border-radius: 14px; padding: 26px 18px;
+    text-align: center; cursor: pointer; background: rgba(8, 12, 21, 0.55); transition: border-color 0.15s, background 0.15s;
+  }
+  .dropzone.dragover { border-color: #4ade80; background: rgba(16, 185, 129, 0.12); }
+  .quick-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-bottom: 12px; }
+  .field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+  .field input, .field select { width: 100%; background: var(--panel-2); color: var(--text); border: 1px solid var(--border); padding: 8px 10px; border-radius: 8px; font-size: 13px; font-family: inherit; }
+  .import-status { margin-top: 10px; font-size: 13px; color: #4ade80; min-height: 20px; }
+  .import-status.err { color: #fb7185; }
+
+  .studio-controls { display: flex; flex-direction: column; gap: 16px; }
+  .studio-box { background: rgba(8, 12, 21, 0.62); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; }
+  .studio-box h3 { font-size: 14px; margin-bottom: 10px; color: #f8fafc; }
+  .role-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .role-pill {
+    background: var(--panel-2); color: var(--muted); border: 1px solid var(--border);
+    padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 600; cursor: pointer; font-family: inherit;
+  }
+  .role-pill.active { background: var(--pink); color: #080c15; border-color: transparent; }
+  .chibi-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px;
+    max-height: 255px; overflow-y: auto; padding-right: 4px;
+  }
+  .chibi-item {
+    display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 4px;
+    border-radius: 11px; background: var(--panel-2); border: 1.5px solid transparent;
+    cursor: pointer; color: #e2e8f0; font-family: inherit; font-size: 11px; font-weight: 600; text-align: center;
+  }
+  .chibi-item:hover { border-color: rgba(244, 122, 199, 0.55); }
+  .chibi-item.active { border-color: #4ade80; background: rgba(16, 185, 129, 0.16); color: #fff; }
+  .chibi-item img { width: 52px; height: 52px; border-radius: 10px; object-fit: cover; display: block; }
+  .theme-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; }
+  .theme-btn {
+    padding: 8px 10px; border-radius: 10px; border: 1.5px solid var(--border); background: var(--panel-2);
+    color: #e2e8f0; font-size: 12px; font-weight: 600; cursor: pointer; font-family: inherit;
+  }
+  .theme-btn.active { border-color: #4ade80; box-shadow: 0 0 0 2px rgba(74, 222, 128, 0.25); }
+  .action-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 12px; }
+  .btn-emerald {
+    display: inline-flex; align-items: center; gap: 8px; background: linear-gradient(135deg, #10b981, #06b6d4);
+    color: #06080c; border: none; padding: 10px 18px; border-radius: 10px; font-size: 14px; font-weight: 700;
+    cursor: pointer; font-family: inherit;
+  }
+  .btn-ghost {
+    display: inline-flex; align-items: center; gap: 6px; background: var(--panel-2); color: #cbd5e1;
+    border: 1px solid var(--border); padding: 8px 14px; border-radius: 10px; font-size: 13px; font-weight: 600;
+    cursor: pointer; font-family: inherit; text-decoration: none;
   }
 </style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"
+  integrity="sha384-+mbV2IY1Zk/X1p/nWllGySJSUN8uMs+gUAN10Or95UBH0fpj6GfKgPmgC5EXieXG"
+  crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
+<script src="chibi-agents.js" defer></script>
+<script src="recap-maker.js" defer></script>
 </head>
 <body>
 <div class="container">
   <div class="topbar">
     <a class="back-btn" href="/">← กลับหน้าหลัก DaLines Hub</a>
-    <a class="dl-btn" href="story-card-chibi.png" download="DaLines-TTV_Story_Card_Chibi.png">⬇️ ดาวน์โหลดการ์ดสตอรี่ (Chibi Hush × Sova)</a>
+    <div class="topbar-actions">
+      <button type="button" class="reset-btn" id="btn-reset-dalines">↩ กลับไปดูของ DaLines#TTV</button>
+      <button type="button" class="maker-toggle-btn" id="btn-toggle-maker">✨ สร้างการ์ด &amp; สรุปข้อมูลของคุณเอง</button>
+      <a class="dl-btn" id="top-dl-btn" href="story-card-chibi.png" download="DaLines-TTV_Story_Card_Chibi.png">⬇️ ดาวน์โหลดการ์ดสตอรี่</a>
+    </div>
   </div>
+
+  <!-- ✨ USER UPLOAD & QUICK CARD MAKER PANEL -->
+  <section class="maker-panel" id="maker-panel" aria-label="สร้าง Riot Data Recap ของคุณเอง">
+    <div class="maker-head">
+      <div>
+        <h2 style="font-size:20px;margin-bottom:4px;">✨ สร้าง VALORANT Data Recap &amp; การ์ดสตอรี่ของคุณเอง</h2>
+        <p style="font-size:13px;color:var(--muted);">อัปโหลดไฟล์ Riot Data Export หรือกรอกตัวเลขเอง เพื่อสร้างสรุปสถิติทั้ง 5 แท็บ + การ์ด Chibi 1080×1920 PNG</p>
+      </div>
+      <span class="privacy-pill">🔒 100% Client-Side • ไฟล์ไม่ถูกส่งขึ้นเซิร์ฟเวอร์</span>
+    </div>
+
+    <div class="riot-guide">
+      <div>
+        <strong style="font-size:13px;color:#fff;display:block;margin-bottom:6px;">📥 วิธีขอไฟล์ข้อมูลจริงจาก Riot Games (ฟรี)</strong>
+        <ol>
+          <li>กดปุ่ม <b>ขอไฟล์ข้อมูล Riot Games</b> ด้านขวา แล้วล็อกอินบัญชี Riot ของคุณ</li>
+          <li>เลือก <b>Request Your Data</b> (ขอสำเนาข้อมูลบัญชี) — Riot จะส่งอีเมลพร้อมไฟล์ <code>.zip</code> ภายใน ~30 วัน</li>
+          <li>ดาวน์โหลดไฟล์ <code>.zip</code> แล้วลากมาวางด้านล่างได้เลย (หรือลองใช้โหมด <b>Quick Card</b> กรอกตัวเลขเองได้ทันที!)</li>
+        </ol>
+      </div>
+      <div class="riot-links">
+        <a class="riot-link-btn" href="https://privacy.riotgames.com/" target="_blank" rel="noopener noreferrer">
+          <span>🛡️ ขอไฟล์ข้อมูลจาก Riot Games (Official)</span><span>↗</span>
+        </a>
+        <a class="riot-link-btn secondary" href="https://account.riotgames.com/" target="_blank" rel="noopener noreferrer">
+          <span>👤 จัดการบัญชี Riot Account</span><span>↗</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="maker-mode-tabs">
+      <button type="button" class="mode-btn active" data-maker-mode="upload">📦 อัปโหลดไฟล์ Riot (.zip / .csv / .json)</button>
+      <button type="button" class="mode-btn" data-maker-mode="quick">⚡ Quick Card (กรอกตัวเลขเองทันที)</button>
+    </div>
+
+    <div id="maker-mode-upload">
+      <div class="dropzone" id="riot-dropzone" role="button" tabindex="0" aria-label="ลากไฟล์ Riot .zip, .csv หรือ .json มาวางที่นี่">
+        <p style="font-size:16px;font-weight:700;color:#fff;margin-bottom:6px;">📂 ลากไฟล์ Riot <code>.zip</code> หรือ <code>.csv / .json</code> มาวางที่นี่</p>
+        <p style="font-size:13px;color:var(--muted);margin-bottom:12px;">รองรับไฟล์ ZIP ทั้งก้อนจาก Riot Games หรือเลือกหลายไฟล์ CSV/JSON พร้อมกันได้</p>
+        <button type="button" class="btn-emerald" id="btn-pick-files">เลือกไฟล์จากเครื่อง</button>
+        <input type="file" id="riot-file-input" accept=".zip,.csv,.json" multiple hidden>
+      </div>
+      <div class="import-status" id="import-status" role="status" aria-live="polite"></div>
+    </div>
+
+    <div id="maker-mode-quick" style="display:none;">
+      <div class="quick-grid">
+        <div class="field"><label for="q-riot-id">Riot ID</label><input id="q-riot-id" value="MyName#TH" placeholder="Name#TAG"></div>
+        <div class="field"><label for="q-hours">ชั่วโมงเล่นรวม (ชม.)</label><input id="q-hours" type="number" step="0.1" value="1250"></div>
+        <div class="field"><label for="q-matches">จำนวนแมตช์รวม</label><input id="q-matches" type="number" value="2400"></div>
+        <div class="field"><label for="q-wr">Ranked Win Rate (%)</label><input id="q-wr" type="number" step="0.1" value="51.4"></div>
+        <div class="field"><label for="q-spend">ยอดเติมเงินรวม (฿)</label><input id="q-spend" type="number" value="8500"></div>
+        <div class="field"><label for="q-cheat">โดนรีพอร์ต Cheating (ครั้ง)</label><input id="q-cheat" type="number" value="12"></div>
+      </div>
+      <div class="action-row">
+        <button type="button" class="btn-emerald" id="btn-apply-quick">⚡ สร้างสรุป &amp; เปิดหน้าการ์ดสตอรี่</button>
+      </div>
+    </div>
+  </section>
 
   <div class="hero" id="recap-hero">
     <img class="hero-bg" src="chibi-hush-sova.jpg" alt="Chibi Hush and Sova" fetchpriority="high" decoding="async">
     <div class="hero-grad"></div>
     <div class="hero-content">
       <div>
-        <h1>DaLines<span>#TTV</span></h1>
-        <p>Riot Games 6-Year Data Recap (2020 – 2026) • Chibi Hush × Sova Edition</p>
+        <h1 id="hero-riot-id">DaLines<span>#TTV</span></h1>
+        <p id="hero-subtitle">Riot Games 6-Year Data Recap (2020 – 2026) • Chibi Hush × Sova Edition</p>
       </div>
-      <div class="pill-row">
+      <div class="pill-row" id="hero-pills">
         <div class="pill">✦ <b>HUSH × SOVA</b></div>
         <div class="pill">⏱️ <b>4,744.4 ชม.</b></div>
         <div class="pill">🚨 <b>95x Cheating Reports</b></div>
@@ -242,15 +411,59 @@
 
   <div class="tab-panel" id="tab-story">
     <div class="card">
-      <div class="card-h"><h2>📱 การ์ดสตอรี่ 9:16 (Chibi Hush × Sova)</h2><small>1080 × 1920 px พร้อมโพสต์ IG / FB / TikTok</small></div>
+      <div class="card-h">
+        <h2>📱 สตูดิโอการ์ดสตอรี่ 9:16 (Chibi All 30 Valorant Agents)</h2>
+        <small>1080 × 1920 px พร้อมโพสต์ IG / FB / TikTok</small>
+      </div>
       <div class="story-showcase">
-        <img class="story-preview" src="story-card-chibi.png" alt="DaLines#TTV Story Card Chibi Hush and Sova" loading="lazy" decoding="async">
-        <div style="max-width:440px;">
-          <h3 style="font-size:20px;margin-bottom:8px;">DaLines#TTV — 6-Year Archive</h3>
-          <p style="color:var(--muted);font-size:14px;margin-bottom:16px;">
-            รวมสถิติจริงจาก Riot Games Official Data Export ปี 2020–2026 พร้อมภาพพื้นหลัง Chibi Hush × Sova ขนาดเต็มความละเอียด 1080×1920 px
-          </p>
-          <a class="dl-btn" href="story-card-chibi.png" download="DaLines-TTV_Story_Card_Chibi.png">⬇️ ดาวน์โหลดภาพ PNG ความละเอียดเต็ม</a>
+        <div style="text-align:center;">
+          <canvas id="story-canvas" class="story-preview" width="1080" height="1920" aria-label="ตัวอย่างการ์ดสตอรี่ 1080x1920"></canvas>
+          <div class="action-row" style="justify-content:center;">
+            <button type="button" class="btn-emerald" id="btn-download-canvas">⬇️ ดาวน์โหลด PNG (1080×1920)</button>
+            <a class="btn-ghost" id="btn-original-card" href="story-card-chibi.png" download="DaLines-TTV_Story_Card_Chibi.png">🖼️ การ์ดต้นฉบับ DaLines</a>
+          </div>
+        </div>
+
+        <div class="studio-controls">
+          <div class="studio-box">
+            <h3>1. เลือก Chibi Agent ประจำตัว (ครบทุกตัวละครใน VALORANT 30 ตัว + Duo พิเศษ)</h3>
+            <div class="controls" style="margin-bottom:8px;">
+              <input class="input" id="chibi-search" placeholder="ค้นหาชื่อ Agent เช่น Jett, Sova, Clove, Reyna, Waylay, Hush...">
+            </div>
+            <div class="role-pills" id="chibi-role-pills">
+              <button type="button" class="role-pill active" data-role="ALL">ทั้งหมด (31)</button>
+              <button type="button" class="role-pill" data-role="Duelist">Duelist</button>
+              <button type="button" class="role-pill" data-role="Initiator">Initiator</button>
+              <button type="button" class="role-pill" data-role="Controller">Controller</button>
+              <button type="button" class="role-pill" data-role="Sentinel">Sentinel</button>
+            </div>
+            <div class="chibi-grid" id="chibi-agent-grid"></div>
+          </div>
+
+          <div class="studio-box">
+            <h3>2. ปรับแต่งข้อความ ธีมสี &amp; พื้นหลัง</h3>
+            <div class="quick-grid" style="margin-bottom:10px;">
+              <div class="field"><label for="card-riot-id">Riot ID บนการ์ด</label><input id="card-riot-id" value="DaLines#TTV"></div>
+              <div class="field"><label for="card-tagline">แคปชั่น / คำคมใต้ชื่อ</label><input id="card-tagline" placeholder="เช่น Sova Main • สายยิงเน้นโยน"></div>
+            </div>
+            <div class="theme-row" id="card-theme-row" style="margin-bottom:12px;">
+              <button type="button" class="theme-btn active" data-theme="chibi-pink">🌸 Chibi Pink</button>
+              <button type="button" class="theme-btn" data-theme="valorant-crimson">🔥 Valorant Red</button>
+              <button type="button" class="theme-btn" data-theme="cyber-emerald">💚 Cyber Emerald</button>
+              <button type="button" class="theme-btn" data-theme="sova-ice">❄️ Sova Ice</button>
+            </div>
+            <div class="action-row" style="margin-top:0;">
+              <label class="btn-ghost" for="card-bg-upload" style="cursor:pointer;">🖼️ อัปโหลดภาพพื้นหลังเอง</label>
+              <input type="file" id="card-bg-upload" accept="image/*" hidden>
+              <button type="button" class="btn-ghost" id="btn-clear-bg" style="display:none;">✕ ลบพื้นหลัง</button>
+              <label style="font-size:12px;color:var(--muted);display:inline-flex;align-items:center;gap:6px;">
+                ความมืดพื้นหลัง <input type="range" id="card-bg-dim" min="0.2" max="0.85" step="0.05" value="0.62" style="width:90px;">
+              </label>
+              <label style="font-size:12px;color:#cbd5e1;display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
+                <input type="checkbox" id="card-watermark" checked> ลายน้ำ Made on DaLines Hub
+              </label>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -326,13 +539,29 @@ const fmt = n => Number(n || 0).toLocaleString('th-TH');
 const fmtDec = (n, d=1) => Number(n || 0).toLocaleString('th-TH', { minimumFractionDigits: d, maximumFractionDigits: d });
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
+const DEFAULT_DATA = DATA;
+let activeData = DEFAULT_DATA;
+const cardState = {
+  data: activeData,
+  agentId: 'hush-sova',
+  theme: 'chibi-pink',
+  riotId: activeData.riot_id,
+  tagline: 'Chibi Hush × Sova Edition',
+  bgImage: null,
+  bgDim: 0.62,
+  watermark: true,
+  specialImgObj: null,
+  roleFilter: 'ALL'
+};
+
+function switchRecapTab(name) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + name));
+  if (name === 'story') redrawStoryCard();
+}
+
 document.querySelectorAll('.tab-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-    btn.classList.add('active');
-    document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
-  });
+  btn.addEventListener('click', () => switchRecapTab(btn.dataset.tab));
 });
 
 function renderKpis(id, items) {
@@ -342,78 +571,302 @@ function renderKpis(id, items) {
 }
 function renderVChart(id, rows, cls='') {
   const max = Math.max(...rows.map(r => r.val), 1);
-  document.getElementById(id).innerHTML = rows.map(r => `
+  document.getElementById(id).innerHTML = rows.length ? rows.map(r => `
     <div class="vcol" title="${esc(r.label)}: ${esc(r.disp||fmt(r.val))}">
       <div class="vnum">${r.short||''}</div>
       <div class="vbar ${cls}" style="height:${Math.max(r.val/max*100, r.val?4:0).toFixed(1)}%"></div>
       <div class="vlabel">${esc(r.label)}</div>
     </div>
-  `).join('');
+  `).join('') : '<p style="color:var(--muted);font-size:13px;margin:auto;">ไม่มีข้อมูลรายปี</p>';
 }
 function renderBars(id, rows, cls='') {
   const max = Math.max(...rows.map(r => r.val), 1);
-  document.getElementById(id).innerHTML = rows.map(r => `
+  document.getElementById(id).innerHTML = rows.length ? rows.map(r => `
     <div class="bar-row">
       <div style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(r.label)}</div>
       <div class="bar-track"><div class="bar-fill ${cls}" style="width:${(r.val/max*100).toFixed(1)}%"></div></div>
       <div class="bar-val">${fmt(r.val)} ครั้ง</div>
     </div>
-  `).join('');
+  `).join('') : '<p style="color:var(--muted);font-size:13px;">ไม่มีประวัติรีพอร์ต</p>';
 }
-
-const k = DATA.kpi;
-renderKpis('kpi-overview', [
-  { label: 'เวลาเล่น VALORANT รวม', val: fmtDec(k.val_hours)+' ชม.', sub: `${fmt(k.val_matches)} แมตช์ • ${fmtDec(k.val_days)} วันเต็ม`, cls: 'c-cyan' },
-  { label: 'ยอดเติมเงินรวม', val: '฿'+fmt(k.total_thb), sub: `VALORANT ฿${fmt(k.val_thb)} • LoL ฿${fmt(k.lol_thb)}`, cls: 'c-amber' },
-  { label: 'Ranked Win Rate', val: k.ranked_wr+'%', sub: `${fmt(k.ranked_win)} W / ${fmt(k.ranked_loss)} L (${fmt(k.ranked_total)} แมตช์)`, cls: 'c-green' },
-  { label: 'โดนรีพอร์ต Cheating', val: fmt(DATA.reports.reports_received?.CHEATING||0)+' ครั้ง', sub: `จากโดนรีพอร์ตรวม ${fmt(k.reports_received)} ครั้ง`, cls: 'c-red' },
-  { label: 'รอดยกเลิกโทษ', val: `${k.penalties_overturned} / ${k.penalties_total}`, sub: `ยกเลิก 93.8% • มีผลจริง ${k.penalties_lapsed} ครั้ง`, cls: 'c-pink' },
-]);
-
-renderVChart('chart-yr-hours', DATA.yearly.map(y => ({ label: y.year, val: y.hours, short: Math.round(y.hours)+'h' })));
-renderVChart('chart-yr-thb', DATA.yearly.map(y => ({ label: y.year, val: y.thb, short: y.thb>=1000?(y.thb/1000).toFixed(1)+'k':y.thb })), 'pink');
-
-document.getElementById('tbl-yearly').innerHTML = DATA.yearly.map(y => `
-  <tr><td><b>${y.year}</b></td><td>${fmt(y.matches)}</td><td>${fmtDec(y.hours)} ชม.</td><td>${fmt(y.ranked_total)}</td>
-  <td><span class="badge b-win">${fmt(y.ranked_win)}W</span> <span class="badge b-loss">${fmt(y.ranked_loss)}L</span></td>
-  <td><b>${y.ranked_wr}%</b></td><td class="c-amber"><b>฿${fmt(y.thb)}</b></td><td>${fmt(y.vp)} VP</td></tr>
-`).join('');
-
-document.getElementById('tbl-modes').innerHTML = DATA.modes.map(m => `
-  <tr><td><b>${esc(m.label)}</b></td><td>${fmt(m.total)}</td><td class="c-green">${fmt(m.win)}</td><td class="c-red">${fmt(m.loss)}</td><td>${m.wr}%</td><td>${fmtDec(m.hours)} ชม.</td></tr>
-`).join('');
-
-renderVChart('chart-hours-bkk', DATA.by_hour_bkk.map((v,i) => ({ label: String(i).padStart(2,'0'), val: v, short: i%3===0?v:'' })));
-const dows = ['จ.','อ.','พ.','พฤ.','ศ.','ส.','อา.'];
-renderVChart('chart-dow-bkk', DATA.by_dow_bkk.map((v,i) => ({ label: dows[i], val: v, short: fmt(v) })), 'pink');
-
-renderKpis('kpi-spend', [
-  { label: 'เติม VALORANT', val: '฿'+fmt(k.val_thb), sub: `${fmt(k.val_vp)} VP`, cls: 'c-amber' },
-  { label: 'เติม LoL', val: '฿'+fmt(k.lol_thb), sub: `${DATA.lol_tx_count} รายการร้านค้า`, cls: 'c-cyan' },
-  { label: 'สกิน / อัปเกรด', val: fmt(DATA.purchases.length)+' รายการ', sub: `ใช้ไป ${fmt(DATA.spent_totals['VALORANT Points']||0)} VP`, cls: 'c-pink' },
-  { label: 'แพ็กแพงสุด', val: '9,900 VP', sub: 'Dreamwing Lunari Bundle', cls: 'c-green' },
-]);
 
 function renderPurchases() {
   const q = document.getElementById('q-purch').value.trim().toLowerCase();
   const fc = document.getElementById('f-purch-curr').value;
-  const rows = DATA.purchases.filter(p => (!fc || p.currency===fc) && (!q || p.item.toLowerCase().includes(q) || p.source.toLowerCase().includes(q)));
+  const rows = (activeData.purchases || []).filter(p => (!fc || p.currency===fc) && (!q || p.item.toLowerCase().includes(q) || p.source.toLowerCase().includes(q)));
   document.getElementById('tbl-purchases').innerHTML = rows.map(p => `
     <tr><td>${esc(p.time_bkk)}</td><td class="wrap"><b>${esc(p.item)}</b></td><td style="color:var(--muted)">${esc(p.source)}</td>
     <td><b>${fmt(p.amount)}</b></td><td><span class="badge ${p.currency==='VALORANT Points'?'b-warn':'b-info'}">${esc(p.currency)}</span></td></tr>
   `).join('') || '<tr><td colspan="5" style="text-align:center;color:var(--muted)">ไม่พบข้อมูล</td></tr>';
 }
-document.getElementById('q-purch').addEventListener('input', renderPurchases);
-document.getElementById('f-purch-curr').addEventListener('change', renderPurchases);
-renderPurchases();
 
-renderBars('bar-rep-rec', Object.entries(DATA.reports.reports_received||{}).sort((a,b)=>b[1]-a[1]).map(([label,val])=>({label,val})));
-renderBars('bar-rep-made', Object.entries(DATA.reports.reports_made||{}).sort((a,b)=>b[1]-a[1]).map(([label,val])=>({label,val})), 'cyan');
+function renderAllTabs(d) {
+  activeData = d;
+  cardState.data = d;
+  cardState.riotId = d.riot_id || 'Player#TAG';
+  const riotInput = document.getElementById('card-riot-id');
+  if (riotInput) riotInput.value = cardState.riotId;
 
-document.getElementById('tbl-penalties').innerHTML = DATA.penalties.map(p => `
-  <tr><td>${esc(p.time_bkk)}</td><td><b>${esc(p.type)}</b></td><td>${esc(p.reason)}</td>
-  <td><span class="badge ${p.status==='OVERTURNED'?'b-win':'b-warn'}">${esc(p.status)}</span></td></tr>
-`).join('');
+  const isCustom = Boolean(d._meta && d._meta.isCustom);
+  document.getElementById('btn-reset-dalines').classList.toggle('is-visible', isCustom);
+  document.getElementById('btn-original-card').style.display = isCustom ? 'none' : 'inline-flex';
+
+  const currSym = d.currency_symbol || '฿';
+  const k = d.kpi;
+  const cheatCnt = (d.reports && d.reports.reports_received && d.reports.reports_received.CHEATING) || 0;
+  const parts = String(d.riot_id || 'Player#TAG').split('#');
+  document.getElementById('hero-riot-id').innerHTML = parts.length === 2
+    ? `${esc(parts[0])}<span>#${esc(parts[1])}</span>`
+    : esc(d.riot_id || 'Player');
+  document.getElementById('hero-subtitle').textContent = isCustom
+    ? `Personal Riot Games Data Recap • ประมวลผลในเบราว์เซอร์ 100%`
+    : `Riot Games 6-Year Data Recap (2020 – 2026) • Chibi Hush × Sova Edition`;
+  document.getElementById('hero-pills').innerHTML = `
+    <div class="pill">✦ <b>${isCustom ? 'CUSTOM RECAP' : 'HUSH × SOVA'}</b></div>
+    <div class="pill">⏱️ <b>${fmtDec(k.val_hours)} ชม.</b></div>
+    <div class="pill">🚨 <b>${fmt(cheatCnt)}x Cheating Reports</b></div>
+  `;
+
+  const overturnPct = k.penalties_total ? ((k.penalties_overturned / k.penalties_total) * 100).toFixed(1) : '0.0';
+  renderKpis('kpi-overview', [
+    { label: 'เวลาเล่น VALORANT รวม', val: fmtDec(k.val_hours)+' ชม.', sub: `${fmt(k.val_matches)} แมตช์ • ${fmtDec(k.val_days)} วันเต็ม`, cls: 'c-cyan' },
+    { label: 'ยอดเติมเงินรวม', val: currSym+fmt(Math.round(k.total_thb)), sub: `VALORANT ${currSym}${fmt(Math.round(k.val_thb))} • LoL ${currSym}${fmt(Math.round(k.lol_thb))}`, cls: 'c-amber' },
+    { label: 'Ranked Win Rate', val: k.ranked_wr+'%', sub: `${fmt(k.ranked_win)} W / ${fmt(k.ranked_loss)} L (${fmt(k.ranked_total)} แมตช์)`, cls: 'c-green' },
+    { label: 'โดนรีพอร์ต Cheating', val: fmt(cheatCnt)+' ครั้ง', sub: `จากโดนรีพอร์ตรวม ${fmt(k.reports_received)} ครั้ง`, cls: 'c-red' },
+    { label: 'รอดยกเลิกโทษ', val: `${k.penalties_overturned} / ${k.penalties_total}`, sub: `ยกเลิก ${overturnPct}% • มีผลจริง ${k.penalties_lapsed} ครั้ง`, cls: 'c-pink' },
+  ]);
+
+  renderVChart('chart-yr-hours', (d.yearly || []).map(y => ({ label: y.year, val: y.hours, short: Math.round(y.hours)+'h' })));
+  renderVChart('chart-yr-thb', (d.yearly || []).map(y => ({ label: y.year, val: y.thb, short: y.thb>=1000?(y.thb/1000).toFixed(1)+'k':Math.round(y.thb) })), 'pink');
+
+  document.getElementById('tbl-yearly').innerHTML = (d.yearly || []).map(y => `
+    <tr><td><b>${esc(y.year)}</b></td><td>${fmt(y.matches)}</td><td>${fmtDec(y.hours)} ชม.</td><td>${fmt(y.ranked_total)}</td>
+    <td><span class="badge b-win">${fmt(y.ranked_win)}W</span> <span class="badge b-loss">${fmt(y.ranked_loss)}L</span></td>
+    <td><b>${y.ranked_wr}%</b></td><td class="c-amber"><b>${currSym}${fmt(Math.round(y.thb))}</b></td><td>${fmt(y.vp)} VP</td></tr>
+  `).join('') || '<tr><td colspan="8" style="text-align:center;color:var(--muted)">ไม่มีข้อมูลรายปี</td></tr>';
+
+  document.getElementById('tbl-modes').innerHTML = (d.modes || []).map(m => `
+    <tr><td><b>${esc(m.label)}</b></td><td>${fmt(m.total)}</td><td class="c-green">${fmt(m.win)}</td><td class="c-red">${fmt(m.loss)}</td><td>${m.wr}%</td><td>${fmtDec(m.hours)} ชม.</td></tr>
+  `).join('') || '<tr><td colspan="6" style="text-align:center;color:var(--muted)">ไม่มีข้อมูลโหมด</td></tr>';
+
+  renderVChart('chart-hours-bkk', (d.by_hour_bkk || []).map((v,i) => ({ label: String(i).padStart(2,'0'), val: v, short: i%3===0?v:'' })));
+  const dows = ['จ.','อ.','พ.','พฤ.','ศ.','ส.','อา.'];
+  renderVChart('chart-dow-bkk', (d.by_dow_bkk || []).map((v,i) => ({ label: dows[i], val: v, short: fmt(v) })), 'pink');
+
+  const topPurch = (d.purchases || []).reduce((best, p) => (p.currency === 'VALORANT Points' && (!best || p.amount > best.amount) ? p : best), null);
+  renderKpis('kpi-spend', [
+    { label: 'เติม VALORANT', val: currSym+fmt(Math.round(k.val_thb)), sub: `${fmt(k.val_vp)} VP`, cls: 'c-amber' },
+    { label: 'เติม LoL', val: currSym+fmt(Math.round(k.lol_thb)), sub: `${d.lol_tx_count || 0} รายการร้านค้า`, cls: 'c-cyan' },
+    { label: 'สกิน / อัปเกรด', val: fmt((d.purchases || []).length)+' รายการ', sub: `ใช้ไป ${fmt((d.spent_totals && d.spent_totals['VALORANT Points'])||0)} VP`, cls: 'c-pink' },
+    { label: 'ไอเทม VP สูงสุด', val: topPurch ? fmt(topPurch.amount)+' VP' : '-', sub: topPurch ? topPurch.item : 'ยังไม่มีรายการ', cls: 'c-green' },
+  ]);
+
+  renderPurchases();
+  renderBars('bar-rep-rec', Object.entries((d.reports && d.reports.reports_received)||{}).sort((a,b)=>b[1]-a[1]).map(([label,val])=>({label,val})));
+  renderBars('bar-rep-made', Object.entries((d.reports && d.reports.reports_made)||{}).sort((a,b)=>b[1]-a[1]).map(([label,val])=>({label,val})), 'cyan');
+
+  document.getElementById('tbl-penalties').innerHTML = (d.penalties || []).map(p => `
+    <tr><td>${esc(p.time_bkk)}</td><td><b>${esc(p.type)}</b></td><td>${esc(p.reason)}</td>
+    <td><span class="badge ${p.status==='OVERTURNED'?'b-win':'b-warn'}">${esc(p.status)}</span></td></tr>
+  `).join('') || '<tr><td colspan="4" style="text-align:center;color:var(--muted)">ไม่มีประวัติการถูกลงโทษ</td></tr>';
+
+  redrawStoryCard();
+}
+
+function redrawStoryCard() {
+  const canvas = document.getElementById('story-canvas');
+  if (canvas && typeof window.renderStoryCardCanvas === 'function') {
+    window.renderStoryCardCanvas(canvas, cardState);
+  }
+}
+
+function renderChibiPicker() {
+  const grid = document.getElementById('chibi-agent-grid');
+  if (!grid || !Array.isArray(window.CHIBI_AGENTS)) return;
+  const q = (document.getElementById('chibi-search')?.value || '').trim().toLowerCase();
+  const list = window.CHIBI_AGENTS.filter(a =>
+    (cardState.roleFilter === 'ALL' || a.role === cardState.roleFilter) &&
+    (!q || a.name.toLowerCase().includes(q) || a.role.toLowerCase().includes(q))
+  );
+  const nodes = list.map(agent => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'chibi-item' + (agent.id === cardState.agentId ? ' active' : '');
+    const img = document.createElement('img');
+    img.alt = agent.name + ' Chibi';
+    img.src = agent.specialImage ? agent.specialImage : window.getChibiDataUrl(agent, 96);
+    const label = document.createElement('span');
+    label.textContent = agent.name;
+    btn.append(img, label);
+    btn.addEventListener('click', () => {
+      cardState.agentId = agent.id;
+      const tagEl = document.getElementById('card-tagline');
+      if (tagEl && (!tagEl.dataset.edited)) {
+        cardState.tagline = agent.id === 'hush-sova' ? 'Chibi Hush × Sova Edition' : `${agent.name} Main • "${agent.quote}"`;
+        tagEl.value = cardState.tagline;
+      }
+      renderChibiPicker();
+      redrawStoryCard();
+    });
+    return btn;
+  });
+  grid.replaceChildren(...nodes);
+}
+
+function initRecapMakerUI() {
+  // Preload special duo image for Canvas drawing
+  const specialImg = new Image();
+  specialImg.onload = () => { cardState.specialImgObj = specialImg; redrawStoryCard(); };
+  specialImg.src = 'chibi-hush-sova.jpg';
+
+  document.getElementById('q-purch').addEventListener('input', renderPurchases);
+  document.getElementById('f-purch-curr').addEventListener('change', renderPurchases);
+
+  // Maker Panel Toggle
+  const panel = document.getElementById('maker-panel');
+  document.getElementById('btn-toggle-maker').addEventListener('click', () => {
+    panel.classList.toggle('is-open');
+    if (panel.classList.contains('is-open')) panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+
+  document.getElementById('btn-reset-dalines').addEventListener('click', () => {
+    cardState.agentId = 'hush-sova';
+    cardState.tagline = 'Chibi Hush × Sova Edition';
+    const tagEl = document.getElementById('card-tagline');
+    if (tagEl) { tagEl.value = cardState.tagline; delete tagEl.dataset.edited; }
+    renderAllTabs(DEFAULT_DATA);
+    renderChibiPicker();
+  });
+
+  // Upload vs Quick Card mode switch
+  document.querySelectorAll('[data-maker-mode]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const m = btn.dataset.makerMode;
+      document.querySelectorAll('[data-maker-mode]').forEach(b => b.classList.toggle('active', b === btn));
+      document.getElementById('maker-mode-upload').style.display = m === 'upload' ? 'block' : 'none';
+      document.getElementById('maker-mode-quick').style.display = m === 'quick' ? 'block' : 'none';
+    });
+  });
+
+  // File Drop & Picker
+  const dropzone = document.getElementById('riot-dropzone');
+  const fileInput = document.getElementById('riot-file-input');
+  const statusEl = document.getElementById('import-status');
+
+  async function handleFiles(files) {
+    if (!files || !files.length) return;
+    statusEl.className = 'import-status';
+    statusEl.textContent = '⏳ กำลังแตกไฟล์และคำนวณสถิติในเบราว์เซอร์...';
+    try {
+      const parsed = await window.parseRiotFiles(files);
+      statusEl.textContent = `✅ นำเข้าสำเร็จ (${parsed._meta.filesParsed.length} ไฟล์) — อัปเดตครบทั้ง 5 แท็บและสร้างการ์ดสตอรี่แล้ว!`;
+      if (cardState.agentId === 'hush-sova') cardState.agentId = 'jett';
+      renderAllTabs(parsed);
+      renderChibiPicker();
+      switchRecapTab('story');
+    } catch (err) {
+      statusEl.className = 'import-status err';
+      statusEl.textContent = '❌ ' + (err && err.message ? err.message : 'ไม่สามารถอ่านไฟล์ได้');
+    }
+  }
+
+  document.getElementById('btn-pick-files').addEventListener('click', (e) => { e.stopPropagation(); fileInput.click(); });
+  dropzone.addEventListener('click', () => fileInput.click());
+  dropzone.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fileInput.click(); } });
+  dropzone.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('dragover'); });
+  dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+  dropzone.addEventListener('drop', (e) => { e.preventDefault(); dropzone.classList.remove('dragover'); handleFiles(e.dataTransfer.files); });
+  fileInput.addEventListener('change', () => handleFiles(fileInput.files));
+
+  // Quick Card apply
+  document.getElementById('btn-apply-quick').addEventListener('click', () => {
+    const quick = window.buildQuickCardData({
+      riotId: document.getElementById('q-riot-id').value.trim() || 'Player#TH',
+      hours: document.getElementById('q-hours').value,
+      matches: document.getElementById('q-matches').value,
+      rankedWr: document.getElementById('q-wr').value,
+      spend: document.getElementById('q-spend').value,
+      cheatingReports: document.getElementById('q-cheat').value
+    });
+    if (cardState.agentId === 'hush-sova') cardState.agentId = 'jett';
+    renderAllTabs(quick);
+    renderChibiPicker();
+    switchRecapTab('story');
+  });
+
+  // Story Studio Controls
+  document.getElementById('chibi-search').addEventListener('input', renderChibiPicker);
+  document.querySelectorAll('#chibi-role-pills .role-pill').forEach(btn => {
+    btn.addEventListener('click', () => {
+      cardState.roleFilter = btn.dataset.role;
+      document.querySelectorAll('#chibi-role-pills .role-pill').forEach(b => b.classList.toggle('active', b === btn));
+      renderChibiPicker();
+    });
+  });
+
+  document.getElementById('card-riot-id').addEventListener('input', (e) => {
+    cardState.riotId = e.target.value;
+    redrawStoryCard();
+  });
+  document.getElementById('card-tagline').addEventListener('input', (e) => {
+    e.target.dataset.edited = '1';
+    cardState.tagline = e.target.value;
+    redrawStoryCard();
+  });
+
+  document.querySelectorAll('#card-theme-row .theme-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      cardState.theme = btn.dataset.theme;
+      document.querySelectorAll('#card-theme-row .theme-btn').forEach(b => b.classList.toggle('active', b === btn));
+      redrawStoryCard();
+    });
+  });
+
+  const bgInput = document.getElementById('card-bg-upload');
+  const clearBgBtn = document.getElementById('btn-clear-bg');
+  bgInput.addEventListener('change', () => {
+    const file = bgInput.files && bgInput.files[0];
+    if (!file) return;
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      cardState.bgImage = img;
+      clearBgBtn.style.display = 'inline-flex';
+      redrawStoryCard();
+      URL.revokeObjectURL(url);
+    };
+    img.src = url;
+  });
+  clearBgBtn.addEventListener('click', () => {
+    cardState.bgImage = null;
+    bgInput.value = '';
+    clearBgBtn.style.display = 'none';
+    redrawStoryCard();
+  });
+  document.getElementById('card-bg-dim').addEventListener('input', (e) => {
+    cardState.bgDim = parseFloat(e.target.value);
+    redrawStoryCard();
+  });
+  document.getElementById('card-watermark').addEventListener('change', (e) => {
+    cardState.watermark = e.target.checked;
+    redrawStoryCard();
+  });
+
+  document.getElementById('btn-download-canvas').addEventListener('click', () => {
+    redrawStoryCard();
+    const canvas = document.getElementById('story-canvas');
+    const safeName = String(cardState.riotId || 'VALORANT').replace(/[^a-zA-Z0-9_-]+/g, '-');
+    const a = document.createElement('a');
+    a.download = `${safeName}_VALORANT_Story_Card.png`;
+    a.href = canvas.toDataURL('image/png');
+    a.click();
+  });
+
+  renderAllTabs(DEFAULT_DATA);
+  renderChibiPicker();
+}
+
+window.addEventListener('DOMContentLoaded', initRecapMakerUI);
 </script>
 </body>
 </html>

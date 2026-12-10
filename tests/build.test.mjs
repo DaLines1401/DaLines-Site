@@ -36,7 +36,7 @@ test('deployment contains only public assets and excludes source, tooling and pr
       || /^icons\/icon-(?:32|180|192|512|maskable-512)\.png$/.test(filename)
       || /^story\/(?:[^/]+\/)*[^/]+\.html$/.test(filename)
       || filename === 'sens-lab/index.html'
-      || /^recap\/(?:index\.html|story-card-chibi\.png|chibi-hush-sova\.jpg)$/.test(filename)
+      || /^recap\/(?:index\.html|story-card-chibi\.png|chibi-hush-sova\.jpg|chibi-agents\.js|recap-maker\.js)$/.test(filename)
       || /^dance\/(?:index\.html|Logo\.png|assets\/[^/]+\.(?:js|css|png|webp|jpg|svg|woff2?))$/.test(filename)
       || /^showcase(?:-v2)?\/(?:index\.html|[^/]+\.(?:mp4|wav))$/.test(filename),
     `Unexpected file in deployment: ${filename}`);
@@ -157,6 +157,45 @@ test('modernized shell ships 404, valid Service Worker, hero poster preload, SRI
 
   const sitemap = await readFile(path.join(output, 'sitemap.xml'), 'utf8');
   assert.match(sitemap, /\/recap\//);
+});
+
+test('recap maker ships all 30 Valorant Chibi agents, client-side Riot parser, SRI JSZip, and Riot download link', async () => {
+  const recapHtml = await readFile(path.join(output, 'recap/index.html'), 'utf8');
+  assert.match(recapHtml, /https:\/\/privacy\.riotgames\.com\//);
+  assert.match(recapHtml, /jszip\/3\.10\.1\/jszip\.min\.js[\s\S]*integrity="sha384-/);
+
+  const chibiJs = await readFile(path.join(output, 'recap/chibi-agents.js'), 'utf8');
+  const makerJs = await readFile(path.join(output, 'recap/recap-maker.js'), 'utf8');
+  const ctx = vm.createContext({ window: {}, globalThis: {}, console });
+  ctx.window = ctx;
+  ctx.globalThis = ctx;
+  vm.runInContext(chibiJs, ctx, { filename: 'recap/chibi-agents.js' });
+  vm.runInContext(makerJs, ctx, { filename: 'recap/recap-maker.js' });
+
+  const playable = ctx.CHIBI_AGENTS.filter(a => a.role !== 'Special');
+  assert.equal(playable.length, 30, 'Expected all 30 playable Valorant agents');
+  const names = new Set(playable.map(a => a.name));
+  for (const mustHave of ['Jett', 'Sova', 'Reyna', 'Clove', 'Vyse', 'Tejo', 'Waylay', 'Veto', 'Miks', 'Hush']) {
+    assert.ok(names.has(mustHave), `Missing Chibi agent: ${mustHave}`);
+  }
+
+  const quick = ctx.buildQuickCardData({ riotId: 'Tester#TH', hours: 500, matches: 1000, rankedWr: 52.5, spend: 4500, cheatingReports: 7 });
+  assert.equal(quick.riot_id, 'Tester#TH');
+  assert.equal(quick.kpi.val_hours, 500);
+  assert.equal(quick.kpi.val_matches, 1000);
+  assert.equal(quick.kpi.ranked_wr, 52.5);
+  assert.equal(quick.reports.reports_received.CHEATING, 7);
+
+  const parsed = await ctx.parseRiotFiles([
+    { name: 'account.json', text: async () => JSON.stringify({ game_name: 'Tuang', tag_line: 'VAL' }) },
+    { name: 'valorant_match_history.csv', text: async () => 'GameStartTime,Queue,Outcome,MatchLength\n2026-05-01T14:00:00Z,Competitive,Win,1800\n2026-05-02T15:00:00Z,Competitive,Loss,2400\n' },
+    { name: 'transactions.csv', text: async () => 'Date,Product,Amount,Currency,VP\n2026-05-01T14:00:00Z,VALORANT,1500,THB,5350\n' }
+  ]);
+  assert.equal(parsed.riot_id, 'Tuang#VAL');
+  assert.equal(parsed.kpi.val_matches, 2);
+  assert.equal(parsed.kpi.ranked_wr, 50);
+  assert.equal(parsed.kpi.total_thb, 1500);
+  assert.equal(parsed.kpi.val_vp, 5350);
 });
 
 test('all existing public subpages and their local media survive packaging', async () => {
