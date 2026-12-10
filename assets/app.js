@@ -1309,6 +1309,10 @@ async function copyTextToClipboard(text, successMessage) {
       updateSoundIcon();
       updateVolumeUI();
       initGoldTheme();
+      try {
+        const cachedTracker = JSON.parse(safeStorage.getItem('dalines_val_tracker_cache_v2') || 'null');
+        if (cachedTracker && cachedTracker.currentTier) syncHeroAndOverviewRank(cachedTracker);
+      } catch { /* Ignore malformed tracker cache. */ }
       const profileImg = document.getElementById('profile-img');
       if (profileImg) {
         profileImg.addEventListener('click', handleProfileEasterEgg);
@@ -3306,8 +3310,22 @@ Crosshair: 0;p;0;c;1;s;1;P;c;7;t;6;o;1;d;1;z;6;a;0;f;0;m;1;0l;3;0o;7;0a;0;0f;0;1
       }
     }
 
+    function syncHeroAndOverviewRank(data) {
+      if (!data) return;
+      const heroTier = document.getElementById('hero-rank-tier');
+      const heroRr = document.getElementById('hero-rank-rr');
+      const overviewTier = document.getElementById('overview-rank-tier');
+      const overviewSub = document.getElementById('overview-rank-sub');
+      if (heroTier && data.currentTier) heroTier.innerText = data.currentTier;
+      if (heroRr && data.currentRR !== undefined) heroRr.innerText = `(${data.currentRR} RR)`;
+      if (overviewTier && data.currentTier) overviewTier.innerText = data.currentTier;
+      if (overviewSub && data.currentRR !== undefined) overviewSub.innerText = `${data.currentRR} RR · Peak Immo 1`;
+    }
+
     function updateValorantTrackerDOM(data) {
       if (!data) return;
+
+      syncHeroAndOverviewRank(data);
 
       if (data.currentTier) {
         applyValorantTierTheme(data.currentTier);

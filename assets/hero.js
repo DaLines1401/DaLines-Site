@@ -413,7 +413,9 @@
     }
 
     function copyValorantCrosshairHero() {
-      const code = '0;P;c;5;o;1;d;1;z;1;f;0;0t;1;0l;2;0o;2;0a;1;0f;0;1b;0';
+      const code = typeof VALORANT_CROSSHAIR === 'string'
+        ? VALORANT_CROSSHAIR
+        : '0;p;0;c;1;s;1;P;c;7;t;6;o;1;d;1;z;6;a;0;f;0;m;1;0l;3;0o;7;0a;0;0f;0;1t;10;1l;3;1o;6;1a;0;1m;0;1e;0.338;A;c;7;t;6;o;1;d;1;z;6;a;0;m;1;0t;3;0l;3;0o;5;0a;0;0f;0;1t;10;1l;3;1o;3;1a;0;1m;0;1e;3;S;c;6;s;4;o;1';
       copyTextToClipboard(code, currentLang === 'th' ? 'คัดลอกโค้ดเป้า Valorant แล้ว! 🎯' : 'Valorant Crosshair Copied! 🎯').then(success => {
         if (!success) return;
         const btnText = document.getElementById('hero-crosshair-copy-text');

@@ -216,9 +216,18 @@ export default {
 
       // POST: Push live update from Streamer's PC local sync daemon
       if (request.method === 'POST') {
-        const auth = request.headers.get('Authorization') || '';
-        const expectedSecret = env.STREAMER_SECRET || 'dalines_live_val_sync_token_2026';
+        const expectedSecret = env && typeof env.STREAMER_SECRET === 'string' ? env.STREAMER_SECRET.trim() : '';
+        if (!expectedSecret) {
+          return new Response(JSON.stringify({
+            status: 'error',
+            message: 'Service Unavailable: STREAMER_SECRET is not configured.'
+          }), {
+            status: 503,
+            headers: CORS_HEADERS
+          });
+        }
 
+        const auth = request.headers.get('Authorization') || '';
         if (auth !== `Bearer ${expectedSecret}`) {
           return new Response(JSON.stringify({
             status: 'error',

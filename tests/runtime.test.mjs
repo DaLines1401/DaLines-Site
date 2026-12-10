@@ -384,6 +384,10 @@ test('Valorant tracker refresh and viewer search retain rank rendering and reset
   assert.equal(site.document.getElementById('tracker-rank-title').textContent, 'ASCENDANT 2');
   assert.equal(site.document.getElementById('tracker-rr-current').textContent, '53');
   assert.equal(site.document.getElementById('tracker-stat-kd').textContent, '1.32');
+  assert.equal(site.document.getElementById('hero-rank-tier').textContent, 'Ascendant 2');
+  assert.equal(site.document.getElementById('hero-rank-rr').textContent, '(53 RR)');
+  assert.equal(site.document.getElementById('overview-rank-tier').textContent, 'Ascendant 2');
+  assert.equal(site.document.getElementById('overview-rank-sub').textContent, '53 RR · Peak Immo 1');
   assert.ok(site.storage.has('dalines_val_tracker_cache_v2'));
   site.document.getElementById('val-search-input').value = 'Viewer#123';
   await site.context.searchValorantPlayer();
@@ -419,7 +423,7 @@ test('hero stages, video controls and the latest copy actions remain functional'
   await site.context.copyBankAccount();
   await settle();
   assert.ok(copied.some(text => text.includes('@')));
-  assert.ok(copied.some(text => text.startsWith('0;P;')));
+  assert.ok(copied.some(text => text.startsWith('0;p;0;')));
   assert.ok(copied.some(text => text.includes('DaLines Pro Settings')));
   assert.ok(copied.some(text => /^\d{10}$/.test(text)));
   const panel = site.document.getElementById('obs-panel-wrapper');

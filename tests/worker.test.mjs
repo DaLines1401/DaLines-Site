@@ -126,3 +126,22 @@ test('Twitch live status endpoint returns parsed stream state and caches upstrea
   assert.equal(second.status, 200);
   assert.equal(requests.length, 2, 'Cached window should avoid duplicate upstream requests');
 });
+
+test('Valorant POST sync requires configured STREAMER_SECRET without a hardcoded fallback', async () => {
+  const { worker } = createWorker();
+  const payload = JSON.stringify({ currentTier: 'Immortal 1', currentRR: 25 });
+  const unconfigured = await worker.fetch(new Request('https://dalines.test/api/valorant', {
+    method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer dalines_live_val_sync_token_2026' }, body: payload
+  }), {});
+  assert.equal(unconfigured.status, 503);
+
+  const unauthorized = await worker.fetch(new Request('https://dalines.test/api/valorant', {
+    method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer wrong-token' }, body: payload
+  }), { STREAMER_SECRET: 'test-secret-123' });
+  assert.equal(unauthorized.status, 401);
+
+  const ok = await worker.fetch(new Request('https://dalines.test/api/valorant', {
+    method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer test-secret-123' }, body: payload
+  }), { STREAMER_SECRET: 'test-secret-123' });
+  assert.equal(ok.status, 200);
+});
