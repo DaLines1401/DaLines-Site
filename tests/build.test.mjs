@@ -36,7 +36,7 @@ test('deployment contains only public assets and excludes source, tooling and pr
       || /^icons\/icon-(?:32|180|192|512|maskable-512)\.png$/.test(filename)
       || /^story\/(?:[^/]+\/)*[^/]+\.html$/.test(filename)
       || filename === 'sens-lab/index.html'
-      || /^recap\/(?:index\.html|jxoexe\.html|story-card-chibi\.png|story-card-jxoexe\.png|chibi-hush-sova\.jpg|chibi-agents\.js|recap-maker\.js)$/.test(filename)
+      || /^recap\/(?:index\.html|jxoexe\.html|story-card-chibi\.png|story-card-jxoexe\.png|chibi-hush-sova\.jpg|chibi-jxoexe\.jpg|chibi-agents\.js|recap-maker\.js)$/.test(filename)
       || /^dance\/(?:index\.html|Logo\.png|assets\/[^/]+\.(?:js|css|png|webp|jpg|svg|woff2?))$/.test(filename)
       || /^showcase(?:-v2)?\/(?:index\.html|[^/]+\.(?:mp4|wav))$/.test(filename),
     `Unexpected file in deployment: ${filename}`);
